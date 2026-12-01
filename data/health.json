@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T08:54:03+00:00",
+ "generated_at": "2026-12-01T16:31:09+00:00",
  "guard": "",
  "sources": {
   "US": {
@@ -69,7 +69,7 @@
    "name": "Canadian Consolidated Autonomous Sanctions (Канада)",
    "url": "https://data.opensanctions.org/datasets/latest/ca_dfatd_sema_sanctions/targets.simple.csv",
    "status": "ok",
-   "records": 5693,
+   "records": 5735,
    "error": "",
    "note": "",
    "cached": false
