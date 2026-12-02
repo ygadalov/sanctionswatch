@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-01T16:31:09+00:00",
+ "generated_at": "2026-12-02T21:56:51+00:00",
  "guard": "",
  "sources": {
   "US": {
    "name": "OFAC SDN + Consolidated (США)",
    "url": "https://sanctionslistservice.ofac.treas.gov/api/download/sdn.xml",
    "status": "ok",
-   "records": 19629,
+   "records": 19630,
    "error": "",
    "note": "",
    "cached": false
@@ -15,7 +15,7 @@
    "name": "UK Sanctions List (Великобритания)",
    "url": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml",
    "status": "ok",
-   "records": 6458,
+   "records": 6475,
    "error": "",
    "note": "",
    "cached": false
@@ -69,7 +69,7 @@
    "name": "Canadian Consolidated Autonomous Sanctions (Канада)",
    "url": "https://data.opensanctions.org/datasets/latest/ca_dfatd_sema_sanctions/targets.simple.csv",
    "status": "ok",
-   "records": 5735,
+   "records": 5734,
    "error": "",
    "note": "",
    "cached": false
