@@ -593,6 +593,15 @@ def parse_eumare(path):
     return out
 
 
+CRYPTO_EVM_RE = re.compile(r"^0x[0-9a-fA-F]{40}$")
+CRYPTO_BTC_RE = re.compile(r"^(?:bc1[ac-hj-np-z02-9]{11,71}|[13][a-km-zA-HJ-NP-Z1-9]{25,34})$")
+
+
+def is_crypto_wallet(name):
+    """Отдельная запись является адресом кошелька, а не организацией."""
+    return bool(CRYPTO_EVM_RE.fullmatch(name) or CRYPTO_BTC_RE.fullmatch(name))
+
+
 def parse_os_csv(path, source):
     """OpenSanctions targets.simple.csv for AU/JP."""
     out = []
@@ -600,13 +609,25 @@ def parse_os_csv(path, source):
         for row in csv.DictReader(f):
             typ = {"person": "person", "company": "entity", "organization": "entity",
                    "vessel": "vessel", "aircraft": "aircraft", "legalentity": "entity",
-                   "publicbody": "entity"}.get((row.get("schema") or "").lower(), "entity")
+                   "publicbody": "entity", "cryptocurrency": "crypto",
+                   "cryptocurrencywallet": "crypto", "wallet": "crypto"}.get((row.get("schema") or "").lower(), "entity")
+            name = clean(row.get("name", ""))
+            if is_crypto_wallet(name):
+                # JP публикует BTC/EVM-адреса как самостоятельные записи Organization.
+                typ = "crypto"
+            sanctions = clean(row.get("sanctions", ""))
+            program, remarks = sanctions, ""
+            if source == "CH" and " - " in sanctions:
+                # SECO объединяет программу, обоснование и дату в одном поле.
+                # В programs оставляем только нормативный акт, полный текст — в remarks.
+                program = sanctions.split(" - ", 1)[0].strip().strip('"').strip()
+                remarks = sanctions
             out.append(entity(
                 id=f"{source}-{row.get('id','')}", source=source, type=typ,
-                name=clean(row.get("name", "")),
+                name=name,
                 aliases=(row.get("aliases") or "").split(";"),
                 countries=(row.get("countries") or "").split(";"),
-                programs=[clean(row.get("sanctions", ""))],
+                programs=[program], remarks=remarks,
                 dob=clean(row.get("birth_date", "")),
                 identifiers=(row.get("identifiers") or "").split(";")[:10],
                 listed_on=iso_date(row.get("first_seen", "")), listed_on_kind="os" if row.get("first_seen") else "",
@@ -778,6 +799,9 @@ def main():
                  "sources": HEALTH}, ensure_ascii=False, indent=1), encoding="utf-8")
             sys.exit(1)
     for e in all_entities:
+        if is_crypto_wallet(e["name"]):
+            # Единая страховка для всех источников: адрес не должен становиться организацией.
+            e["type"] = "crypto"
         e["key"] = norm_key(e["name"])
         enrich_country(e)
 
