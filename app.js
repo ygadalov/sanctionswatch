@@ -16,7 +16,7 @@ const GRP_EN = {
 };
 const I18N = {
   ru: {
-    nav_dash: "Обзор", nav_screen: "Скрининг", nav_batch: "Реестр", nav_log: "Изменения", nav_sources: "Источники",
+    nav_dash: "Обзор", nav_analytics: "Аналитика", nav_screen: "Скрининг", nav_batch: "Реестр", nav_log: "Изменения", nav_sources: "Источники",
     map_title: "География санкций",
     map_hint: "Страна = гражданство/регистрация субъекта (не страна-инициатор санкций). Насыщенность — число субъектов, логарифмическая шкала. Клик по стране — фильтр всего дашборда.",
     by_country: "Топ стран по числу записей",
@@ -34,7 +34,7 @@ const I18N = {
     meth_records: "записей в списках — каждое включение субъекта в каждый список считается отдельно (один человек в 6 списках = 6 записей)",
     meth_unique: "уникальных субъектов — оценка после дедупликации по имени и дате рождения между списками",
     meth_note: "Медийные цифры («20 000+ санкций») обычно дополнительно включают секторальные меры (эмбарго, экспортный контроль, ценовые потолки) и списки 30+ юрисдикций. Здесь — персональные/корпоративные листинги 8 реестров плюс суда под ст. 3s Регл. ЕС 833/2014 (запрет захода в порты — не заморозка активов).",
-    total: "Всего записей", persons: "Физлица", entities: "Организации", vessels: "Суда", aircraft: "Воздушные суда",
+    total: "Всего записей", persons: "Физлица", entities: "Организации", vessels: "Суда", aircraft: "Воздушные суда", cryptos: "Криптокошельки",
     q_ph: "Имя, компания, судно, ИНН, IMO…",
     all_sources: "Все источники", all_types: "Все типы",
     log_title: "Журнал изменений списков",
@@ -65,9 +65,10 @@ const I18N = {
     d_warn_entity: "Совпадение по названию — это не совпадение компании. Сверьте ИНН / регистрационный номер, юридический адрес и санкционные программы в карточке выше.",
     d_warn_vessel: "Совпадение по названию — это не совпадение судна: одноимённые суда (и серии «имя + номер») встречаются часто. Сверьте номер IMO в карточке выше — он не меняется при смене имени и флага. Проверить судно можно также по внешним базам выше.",
     d_warn_aircraft: "Совпадение по названию — это не совпадение воздушного судна. Сверьте бортовой (регистрационный) или серийный номер в карточке выше — он привязан к борту, а не к названию. Проверить борт можно также по внешним базам выше.",
+    d_warn_crypto: "Криптовалютный адрес идентифицирует кошелёк, но не раскрывает его владельца. Для оценки связи с проверяемым лицом используйте данные первоисточника и блокчейн-аналитики.",
     d_extcheck: "Проверить по номеру (внешние базы)",
     d_extcheck_note: "Позиция, статус и история — открываются в новой вкладке, внешние сайты.",
-    t_person: "Физлицо", t_entity: "Организация", t_vessel: "Судно", t_aircraft: "Возд. судно", t_unknown: "Прочее",
+    t_person: "Физлицо", t_entity: "Организация", t_vessel: "Судно", t_aircraft: "Возд. судно", t_crypto: "Криптокошелёк", t_unknown: "Прочее",
     added: "добавлено", removed: "удалено", initial_load: "Первичная загрузка данных",
     log_csv: "Скачать CSV",
     country_unknown: "Без страны", lang_btn: "EN",
@@ -80,6 +81,18 @@ const I18N = {
     f_source: "Источник", f_type: "Тип", f_country: "Страна", f_program: "Программа", f_measure: "Мера", f_year: "Год",
     reset_all: "Сбросить всё", filters_loading: "фильтры: загрузка данных",
     click_to_filter: "клик — фильтр",
+    a_eyebrow: "Аналитика охвата", a_title: "Пересечения санкционных списков", a_subtitle: "Как объекты распределены между источниками, мерами и юрисдикциями",
+    a_records: "Записи", a_objects: "Уникальные объекты", a_loading: "Загрузка полного массива данных…", a_ready: "Расчёт по полному срезу базы",
+    a_total: "Итого", a_total_objects: "Уникальных объектов в выборке", a_total_records: "Записей в выборке", a_2plus: "В двух и более списках", a_5plus: "В пяти и более списках", a_combos_n: "Комбинаций источников", a_sources_n: "источников",
+    a_date: "Дата включения", a_date_hint: "Дата включения в конкретный список. Объект попадает в выборку, если хотя бы одна запись соответствует источнику и периоду, даже если ранее он уже был в других списках. Записи без даты при активном периоде исключаются. Часть дат OpenSanctions означает «отслеживается с», а не официальную дату включения; у OFAC даты в основном отсутствуют.",
+    a_date_all: "За всё время", a_today: "Сегодня", a_yesterday: "Вчера", a_days_7: "Последние 7 дней", a_days_30: "Последние 30 дней", a_days_90: "Последние 90 дней", a_custom: "Произвольный период", a_from: "С", a_to: "По",
+    a_min_lists: "Минимум списков", a_all_list_counts: "Все (1+)", a_exclude: "Исключить", a_no_exclude: "Не выбрано", a_any: "Любое", a_export: "Экспорт XLSX",
+    a_combinations: "Комбинации списков", a_sort_hint: "«Объекты» — сортировка по числу объектов или записей. «Списки» — по числу источников в комбинации. Стрелка в заголовке столбца меняет направление.", a_combo_hint: "Нажмите на строку для детализации", a_sources: "Источники", a_share: "Доля от общего числа", a_sort_objects: "Объекты", a_sort_lists: "Списки",
+    a_pairs: "Пары источников", a_pairs_hint: "Пересечения по текущей выборке", a_percent: "Показать проценты", a_counts: "Показать количество", a_less: "Меньше", a_more: "Больше", a_matrix_click: "Клик — фильтр по паре",
+    a_all_objects: "Объекты текущей выборки", a_all_records: "Записи текущей выборки", a_selected_combo: "Выбранная комбинация", a_selected_pair: "Выбранная пара источников", a_clear_selection: "Сбросить выбор",
+    a_object: "Объект", a_identifier: "Идентификатор", a_open: "Открыть", a_no_data: "Нет данных для выбранных условий.", a_shown: "Показано", a_of: "из", a_prev: "Назад", a_next: "Вперёд", a_remove_filter: "Убрать условие",
+    a_method: "Комбинация — точный набор источников объекта. Пересечение в матрице — присутствие минимум в двух источниках, возможно и в других. Для судов приоритет дедупликации по IMO.",
+    a_sheet_objects: "Объекты", a_sheet_records: "Записи", a_sheet_combos: "Комбинации", a_sheet_pairs: "Пересечения",
     b_title: "Пакетная проверка списка",
     b_hint: "Загрузите реестр контрагентов, судов или физлиц (XLSX, CSV) — каждая строка будет проверена по всем санкционным спискам. Колонки распознаются автоматически, перед запуском их можно скорректировать.",
     b_drop: "Перетащите файл сюда или нажмите для выбора",
@@ -99,6 +112,7 @@ const I18N = {
     b_type_entity: "Юрлицо",
     b_type_person: "Физлицо",
     b_type_aircraft: "Воздушное судно",
+    b_type_crypto: "Криптокошелёк",
     b_run: "Запустить проверку",
     b_back: "Назад",
     b_res_title: "Результаты проверки",
@@ -110,7 +124,7 @@ const I18N = {
     b_again_cancel: "Отмена", b_again_confirm: "Начать новую",
     b_st_match: "Совпадение", b_st_review: "Проверить вручную", b_st_clean: "Чисто",
     b_f_all: "Все",
-    b_th_row: "Ваша запись", b_th_status: "Статус", b_th_score: "Скор",
+    b_th_row: "Ваша запись", b_th_status: "Статус", b_th_score: "Сходство",
     b_th_match: "Совпадение в списках", b_th_source: "Источник", b_th_type: "Тип",
     b_th_date: "Включён", b_th_programs: "Программы", b_th_measures: "Меры",
     b_shown: "показаны первые 300 из",
@@ -136,7 +150,7 @@ const I18N = {
     b_export_basis: "Основание совпадения", b_export_origin: "Происхождение идентификатора",
   },
   en: {
-    nav_dash: "Overview", nav_screen: "Screening", nav_batch: "Register", nav_log: "Changelog", nav_sources: "Sources",
+    nav_dash: "Overview", nav_analytics: "Analytics", nav_screen: "Screening", nav_batch: "Register", nav_log: "Changelog", nav_sources: "Sources",
     map_title: "Sanctions geography",
     map_hint: "Country = subject's citizenship/registration (not the sanctioning state). Intensity = number of subjects, log scale. Click a country to filter the whole dashboard.",
     by_country: "Top countries by entries",
@@ -154,7 +168,7 @@ const I18N = {
     meth_records: "list entries — each designation in each list is counted separately (one person in 6 lists = 6 entries)",
     meth_unique: "unique subjects — estimate after cross-list deduplication by name and date of birth",
     meth_note: "Media figures (\"20,000+ sanctions\") typically also count sectoral measures (embargoes, export controls, price caps) and 30+ jurisdictions. This dashboard covers personal/corporate listings from 8 registers plus vessels under Art. 3s of EU Reg. 833/2014 (port access ban — not an asset freeze).",
-    total: "Total entries", persons: "Individuals", entities: "Entities", vessels: "Vessels", aircraft: "Aircraft",
+    total: "Total entries", persons: "Individuals", entities: "Entities", vessels: "Vessels", aircraft: "Aircraft", cryptos: "Crypto wallets",
     q_ph: "Name, company, vessel, tax ID, IMO…",
     all_sources: "All sources", all_types: "All types",
     log_title: "List changelog",
@@ -185,9 +199,10 @@ const I18N = {
     d_warn_entity: "A name match is not a company match. Verify the tax/registration number, registered address and sanctions programs in the record above.",
     d_warn_vessel: "A name match is not a vessel match: same-name vessels (and 'name + number' series) are common. Verify the IMO number in the record above — it never changes with name or flag. You can also check the vessel via the external databases above.",
     d_warn_aircraft: "A name match is not an aircraft match. Verify the tail (registration) or serial number in the record above — it is tied to the airframe, not the name. You can also check it via the external databases above.",
+    d_warn_crypto: "A cryptocurrency address identifies a wallet, not its owner. Use the primary source and blockchain analytics to assess any connection to the screened subject.",
     d_extcheck: "Verify by number (external databases)",
     d_extcheck_note: "Position, status and history — open in a new tab, external sites.",
-    t_person: "Individual", t_entity: "Entity", t_vessel: "Vessel", t_aircraft: "Aircraft", t_unknown: "Other",
+    t_person: "Individual", t_entity: "Entity", t_vessel: "Vessel", t_aircraft: "Aircraft", t_crypto: "Crypto wallet", t_unknown: "Other",
     added: "added", removed: "removed", initial_load: "Initial data load",
     log_csv: "Download CSV",
     country_unknown: "No country", lang_btn: "RU",
@@ -200,6 +215,18 @@ const I18N = {
     f_source: "Source", f_type: "Type", f_country: "Country", f_program: "Program", f_measure: "Measure", f_year: "Year",
     reset_all: "Reset all", filters_loading: "filters: loading data",
     click_to_filter: "click to filter",
+    a_eyebrow: "Coverage analytics", a_title: "Sanctions list intersections", a_subtitle: "How subjects are distributed across sources, measures and jurisdictions",
+    a_records: "Entries", a_objects: "Unique subjects", a_loading: "Loading the full dataset…", a_ready: "Calculated from the full dataset",
+    a_total: "Total", a_total_objects: "Unique subjects in selection", a_total_records: "Entries in selection", a_2plus: "In two or more lists", a_5plus: "In five or more lists", a_combos_n: "Source combinations", a_sources_n: "sources",
+    a_date: "Listing date", a_date_hint: "Date of inclusion in a specific list. A subject is included if at least one entry matches the source and period, even if it was already listed elsewhere. Undated entries are excluded when a period is active. Some OpenSanctions dates mean 'tracked since', not the official designation date; OFAC dates are mostly unavailable.",
+    a_date_all: "All time", a_today: "Today", a_yesterday: "Yesterday", a_days_7: "Last 7 days", a_days_30: "Last 30 days", a_days_90: "Last 90 days", a_custom: "Custom period", a_from: "From", a_to: "To",
+    a_min_lists: "Minimum lists", a_all_list_counts: "All (1+)", a_exclude: "Exclude", a_no_exclude: "None", a_any: "Any", a_export: "Export XLSX",
+    a_combinations: "List combinations", a_sort_hint: "‘Subjects’ sorts by subject or entry count. ‘Lists’ sorts by the number of sources in a combination. The column-header arrow changes direction.", a_combo_hint: "Select a row for details", a_sources: "Sources", a_share: "Share of total", a_sort_objects: "Subjects", a_sort_lists: "Lists",
+    a_pairs: "Source pairs", a_pairs_hint: "Intersections within the current selection", a_percent: "Show percentages", a_counts: "Show counts", a_less: "Less", a_more: "More", a_matrix_click: "Click to filter by pair",
+    a_all_objects: "Subjects in current selection", a_all_records: "Entries in current selection", a_selected_combo: "Selected combination", a_selected_pair: "Selected source pair", a_clear_selection: "Clear selection",
+    a_object: "Subject", a_identifier: "Identifier", a_open: "Open", a_no_data: "No data for the selected conditions.", a_shown: "Showing", a_of: "of", a_prev: "Previous", a_next: "Next", a_remove_filter: "Remove condition",
+    a_method: "A combination is the subject's exact source set. A matrix intersection means presence in at least two sources, possibly including others. Vessel deduplication prioritises IMO.",
+    a_sheet_objects: "Subjects", a_sheet_records: "Entries", a_sheet_combos: "Combinations", a_sheet_pairs: "Intersections",
     b_title: "Batch list screening",
     b_hint: "Upload a register of counterparties, vessels or individuals (XLSX, CSV) — every row is checked against all sanctions lists. Columns are detected automatically and can be adjusted before the run.",
     b_drop: "Drop a file here or click to browse",
@@ -219,6 +246,7 @@ const I18N = {
     b_type_entity: "Legal entity",
     b_type_person: "Individual",
     b_type_aircraft: "Aircraft",
+    b_type_crypto: "Crypto wallet",
     b_run: "Run screening",
     b_back: "Back",
     b_res_title: "Screening results",
@@ -230,7 +258,7 @@ const I18N = {
     b_again_cancel: "Cancel", b_again_confirm: "Start new",
     b_st_match: "Match", b_st_review: "Review manually", b_st_clean: "Clear",
     b_f_all: "All",
-    b_th_row: "Your entry", b_th_status: "Status", b_th_score: "Score",
+    b_th_row: "Your entry", b_th_status: "Status", b_th_score: "Similarity",
     b_th_match: "Matched record", b_th_source: "Source", b_th_type: "Type",
     b_th_date: "Listed", b_th_programs: "Programs", b_th_measures: "Measures",
     b_shown: "showing first 300 of",
@@ -282,7 +310,7 @@ function fillScreenSelects() {
   const fs = document.getElementById("fSource"), ft = document.getElementById("fType");
   const v1 = fs.value, v2 = ft.value;
   fs.innerHTML = `<option value="">${t("all_sources")}</option>` + SOURCES_ORDER.map((k) => `<option value="${k}">${k}</option>`).join("");
-  ft.innerHTML = `<option value="">${t("all_types")}</option>` + ["person", "entity", "vessel", "aircraft"].map((k) => `<option value="${k}">${t("t_" + k)}</option>`).join("");
+  ft.innerHTML = `<option value="">${t("all_types")}</option>` + ["person", "entity", "vessel", "aircraft", "crypto"].map((k) => `<option value="${k}">${t("t_" + k)}</option>`).join("");
   fs.value = v1; ft.value = v2;
 }
 
@@ -418,6 +446,36 @@ function filteredRecords() {
   });
 }
 
+let DEDUP_KEYS = null;
+function aBaseKey(e) { return `${e.type}|${e.key || norm(e.name)}|${e.dob || ""}`; }
+function aImo(e) {
+  const m = (e.identifiers || []).join(" ").match(/\bimo\s*:?\s*(\d{7})\b/i);
+  return m ? m[1] : "";
+}
+function buildDedup() {
+  const baseImos = new Map();
+  for (const e of ALL || []) {
+    if (e.type !== "vessel") continue;
+    const imo = aImo(e), base = aBaseKey(e);
+    if (!baseImos.has(base)) baseImos.set(base, new Set());
+    if (imo) baseImos.get(base).add(imo);
+  }
+  DEDUP_KEYS = new Map();
+  for (const e of ALL || []) {
+    const base = aBaseKey(e), imo = aImo(e);
+    let key = base;
+    if (e.type === "vessel") {
+      if (imo) key = "vessel|imo|" + imo;
+      else {
+        const found = baseImos.get(base);
+        if (found && found.size === 1) key = "vessel|imo|" + [...found][0];
+      }
+    }
+    DEDUP_KEYS.set(e.id, key);
+  }
+}
+function dedupKey(e) { return (DEDUP_KEYS && DEDUP_KEYS.get(e.id)) || aBaseKey(e); }
+
 function computeStats(recs) {
   const bySource = {}, byType = {}, byCountry = {}, byProgram = {}, byMeasure = {};
   const uniq = new Set();
@@ -432,7 +490,7 @@ function computeStats(recs) {
       byProgram[g] = (byProgram[g] || 0) + 1;
     for (const m of (e.measures && e.measures.length ? e.measures : ["blocking"]))
       byMeasure[m] = (byMeasure[m] || 0) + 1;
-    uniq.add(e.key + "|" + (e.dob || ""));
+    uniq.add(dedupKey(e));
   }
   const byYearOff = {}, byYearOs = {};
   for (const e of recs) {
@@ -489,7 +547,7 @@ function renderChips() {
 }
 
 /* ---------- router ---------- */
-const ROUTES = ["dashboard", "screening", "batch", "changelog", "sources"];
+const ROUTES = ["dashboard", "analytics", "screening", "batch", "changelog", "sources"];
 function route() {
   const r = (location.hash.replace("#/", "") || "dashboard").split("?")[0];
   const view = ROUTES.includes(r) ? r : "dashboard";
@@ -497,6 +555,7 @@ function route() {
   document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("active", a.dataset.route === view));
   syncNavScroll();
   if (view === "changelog") renderChangelog();
+  if (view === "analytics") renderAnalytics();
   if (view === "screening") {
     // сквозные фильтры дашборда → селекты скрининга
     if (FILTERS.source) document.getElementById("fSource").value = FILTERS.source;
@@ -513,9 +572,12 @@ function syncNavScroll() {
   wrap.classList.toggle("scr", nav.scrollWidth > nav.clientWidth + 2);
   const act = nav.querySelector("a.active");
   if (act) act.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
-  // sticky-панель фильтров липнет вплотную под шапкой (высота шапки меняется на мобильном)
-  const hdr = document.querySelector(".top"), ch = document.getElementById("chips");
-  if (hdr && ch) ch.style.top = hdr.getBoundingClientRect().height + "px";
+  // sticky-панели фильтров липнут вплотную под шапкой (высота шапки меняется на мобильном)
+  const hdr = document.querySelector(".top");
+  if (hdr) for (const id of ["chips", "aChips"]) {
+    const ch = document.getElementById(id);
+    if (ch) ch.style.top = hdr.getBoundingClientRect().height + "px";
+  }
 }
 window.addEventListener("resize", syncNavScroll);
 
@@ -609,7 +671,7 @@ function renderDashboard() {
       el.addEventListener("click", () => setFilter("source", cards[+el.dataset.i].src)));
 
   // types — compact bar rows (same style as countries/programs)
-  const typeMeta = [["person", t("persons")], ["entity", t("entities")], ["vessel", t("vessels")], ["aircraft", t("aircraft")]];
+  const typeMeta = [["person", t("persons")], ["entity", t("entities")], ["vessel", t("vessels")], ["aircraft", t("aircraft")], ["crypto", t("cryptos")]];
   const tmax = Math.max(1, ...typeMeta.map(([k]) => s.by_type[k] || 0));
   const tc = document.getElementById("typeChart");
   tc.innerHTML = typeMeta.map(([k, l]) => {
@@ -1164,7 +1226,7 @@ function renderDetail() {
     ${e._weakm ? `<div class="warn">${t("weak_match")}</div>` : ""}
     ${e.remarks ? `<div class="d-sec"><h4>${t("d_remarks")}</h4><div class="val muted">${esc(e.remarks)}</div></div>` : ""}
     ${e._idm ? `<div class="idmatch">${t("id_match")}</div>` : ""}
-    <div class="warn">${t({ person: "d_warn_person", entity: "d_warn_entity", vessel: "d_warn_vessel", aircraft: "d_warn_aircraft" }[e.type] || "d_warn")}</div>`;
+    <div class="warn">${t({ person: "d_warn_person", entity: "d_warn_entity", vessel: "d_warn_vessel", aircraft: "d_warn_aircraft", crypto: "d_warn_crypto" }[e.type] || "d_warn")}</div>`;
 }
 
 function esc(s) {
@@ -1206,9 +1268,12 @@ function srcFull(k) {
 }
 
 let debounce;
-qEl.addEventListener("input", () => {
+function qSyncClear() {
   document.getElementById("qClear").hidden = !qEl.value;
   qEl.closest(".qbox").classList.toggle("has-text", !!qEl.value);
+}
+qEl.addEventListener("input", () => {
+  qSyncClear();
   clearTimeout(debounce); debounce = setTimeout(() => search(qEl.value), 250);
 });
 document.getElementById("qClear").addEventListener("click", () => {
@@ -1304,6 +1369,300 @@ const advTip = document.getElementById("advTip");
   advTip.addEventListener("mouseleave", hideTip);
   document.addEventListener("click", (e) => { if (!infoOf(e)) advTip.classList.remove("show"); });
 }
+
+/* ---------- analytics ---------- */
+const A = { mode: "objects", type: "", source: "", measure: "", country: "", date: "", from: "", to: "", min: 1, exclude: "", sortBy: "objects", sortDir: "desc", detailSort: "name", detailDir: "asc", matrixPct: false, combo: "", pair: null, page: 1 };
+const A_PAGE_SIZE = 50;
+let A_GROUPS = null, A_VIEW = null, A_SELECTS_READY = false;
+const a$ = (id) => document.getElementById(id);
+const aSrcSort = (a, b) => SOURCES_ORDER.indexOf(a) - SOURCES_ORDER.indexOf(b);
+const aMeasures = (e) => e.measures && e.measures.length ? e.measures : ["blocking"];
+const aWeight = (g) => A.mode === "objects" ? 1 : g.matches.length;
+const aComboKey = (sources) => sources.join("|");
+
+function aFillSelects() {
+  const vals = { type: A.type, source: A.source, measure: A.measure, country: A.country, date: A.date, min: String(A.min), exclude: A.exclude, sortBy: A.sortBy };
+  a$("aType").innerHTML = `<option value="">${t("all_types")}</option>` + ["person", "entity", "vessel", "aircraft", "crypto"].map((x) => `<option value="${x}">${t("t_" + x)}</option>`).join("");
+  a$("aSource").innerHTML = `<option value="">${t("all_sources")}</option>` + SOURCES_ORDER.map((x) => `<option value="${x}">${x}</option>`).join("");
+  a$("aMeasure").innerHTML = `<option value="">${t("a_any")}</option>` + ["blocking", "secondary", "non_sdn", "port_ban", "ssi", "ns_plc", "cmic", "capta", "ns_mbs"].map((x) => `<option value="${x}">${t("m_" + x)}</option>`).join("");
+  a$("aDate").innerHTML = [["", "a_date_all"], ["today", "a_today"], ["yesterday", "a_yesterday"], ["7", "a_days_7"], ["30", "a_days_30"], ["90", "a_days_90"], ["custom", "a_custom"]].map(([v, k]) => `<option value="${v}">${t(k)}</option>`).join("");
+  a$("aMin").innerHTML = [1, 2, 3, 4, 5].map((x) => `<option value="${x}">${x === 1 ? t("a_all_list_counts") : `${x}+`}</option>`).join("");
+  a$("aExclude").innerHTML = `<option value="">${t("a_no_exclude")}</option>` + SOURCES_ORDER.map((x) => `<option value="${x}">${x}</option>`).join("");
+  a$("aSortBy").innerHTML = `<option value="objects">${t("a_sort_objects")}</option><option value="lists">${t("a_sort_lists")}</option>`;
+  const countries = new Set();
+  for (const e of ALL || []) for (const c0 of (e.countries && e.countries.length ? e.countries : ["ZZ"])) countries.add(fixCountry(c0));
+  const cs = [...countries].sort((a, b) => (a === "ZZ" ? t("country_unknown") : countryName(a)).localeCompare(b === "ZZ" ? t("country_unknown") : countryName(b), LANG));
+  a$("aCountry").innerHTML = `<option value="">${t("adv_any")}</option>` + cs.map((c) => `<option value="${c}">${esc(c === "ZZ" ? t("country_unknown") : `${countryName(c)} (${c})`)}</option>`).join("");
+  for (const [k, v] of Object.entries(vals)) { const el = a$("a" + k[0].toUpperCase() + k.slice(1)); if (el) el.value = v; }
+  a$("aDateFrom").value = A.from; a$("aDateTo").value = A.to;
+  a$("aCustomDates").hidden = A.date !== "custom";
+  A_SELECTS_READY = true;
+}
+
+function aBuildGroups() {
+  const map = new Map();
+  for (const e of ALL || []) {
+    const key = dedupKey(e);
+    if (!map.has(key)) map.set(key, { key, records: [] });
+    map.get(key).records.push(e);
+  }
+  A_GROUPS = [...map.values()].map((g) => {
+    g.records.sort((a, b) => aSrcSort(a.source, b.source));
+    g.primary = g.records[0];
+    g.sources = [...new Set(g.records.map((e) => e.source))].sort(aSrcSort);
+    return g;
+  });
+}
+
+function aLocalISO(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+function aDateRange() {
+  if (!A.date) return null;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  let from = "", to = aLocalISO(today);
+  if (A.date === "today") from = to;
+  else if (A.date === "yesterday") { const d = new Date(today); d.setDate(d.getDate() - 1); from = to = aLocalISO(d); }
+  else if (["7", "30", "90"].includes(A.date)) { const d = new Date(today); d.setDate(d.getDate() - (+A.date - 1)); from = aLocalISO(d); }
+  else if (A.date === "custom") { from = A.from; to = A.to; }
+  return { from, to };
+}
+function aRecordMatches(e, range) {
+  if (A.type && e.type !== A.type) return false;
+  if (A.source && e.source !== A.source) return false;
+  if (A.measure && !aMeasures(e).includes(A.measure)) return false;
+  if (A.country) {
+    const cs = (e.countries && e.countries.length ? e.countries : ["ZZ"]).map(fixCountry);
+    if (!cs.includes(A.country)) return false;
+  }
+  if (range && (range.from || range.to)) {
+    const d = (e.listed_on || "").slice(0, 10);
+    if (!d || (range.from && d < range.from) || (range.to && d > range.to)) return false;
+  }
+  return true;
+}
+
+function aCompute() {
+  if (!A_GROUPS) aBuildGroups();
+  const range = aDateRange(), base = [];
+  for (const g of A_GROUPS) {
+    if (A.exclude && g.records.some((e) => e.source === A.exclude)) continue;
+    const matches = g.records.filter((e) => aRecordMatches(e, range));
+    if (!matches.length || g.sources.length < A.min) continue;
+    base.push({ ...g, matches });
+  }
+  const groups = base.filter((g) => {
+    if (A.combo && aComboKey(g.sources) !== A.combo) return false;
+    if (A.pair && !A.pair.every((s) => g.sources.includes(s))) return false;
+    return true;
+  });
+  const combos = new Map();
+  let total = 0, plus2 = 0, plus5 = 0;
+  for (const g of groups) {
+    const w = aWeight(g), key = aComboKey(g.sources);
+    total += w; if (g.sources.length >= 2) plus2 += w; if (g.sources.length >= 5) plus5 += w;
+    if (!combos.has(key)) combos.set(key, { key, sources: g.sources, count: 0, groups: [] });
+    const c = combos.get(key); c.count += w; c.groups.push(g);
+  }
+  const comboRows = [...combos.values()].sort((a, b) => {
+    const primary = A.sortBy === "lists" ? a.sources.length - b.sources.length : a.count - b.count;
+    const dir = A.sortDir === "asc" ? 1 : -1;
+    return primary * dir || b.count - a.count || a.key.localeCompare(b.key);
+  });
+  const sources = SOURCES_ORDER.filter((s) => base.some((g) => g.sources.includes(s)));
+  const matrix = new Map();
+  for (const a of sources) for (const b of sources) matrix.set(a + "|" + b, 0);
+  for (const g of groups) {
+    const w = aWeight(g);
+    for (let i = 0; i < sources.length; i++) for (let j = i + 1; j < sources.length; j++) {
+      const a = sources[i], b = sources[j];
+      if (g.sources.includes(a) && g.sources.includes(b)) { matrix.set(a + "|" + b, matrix.get(a + "|" + b) + w); matrix.set(b + "|" + a, matrix.get(b + "|" + a) + w); }
+    }
+  }
+  let rows = [];
+  for (const g of groups) {
+    if (A.mode === "records") for (const e of g.matches) rows.push({ g, e, name: e.name, type: e.type, date: e.listed_on || "", record: e });
+    else {
+      const dates = g.matches.map((e) => e.listed_on).filter(Boolean).sort();
+      rows.push({ g, e: g.primary, name: g.primary.name, type: g.primary.type, date: dates[0] || "", record: g.primary });
+    }
+  }
+  const detailDir = A.detailDir === "asc" ? 1 : -1;
+  rows.sort((a, b) => {
+    if (A.detailSort === "date") {
+      if (!a.date || !b.date) return a.date ? -1 : b.date ? 1 : a.name.localeCompare(b.name, LANG);
+      return a.date.localeCompare(b.date) * detailDir || a.name.localeCompare(b.name, LANG);
+    }
+    const value = (r) => A.detailSort === "type" ? t("t_" + r.type)
+      : A.detailSort === "identifier" ? aIdentifier(r.e)
+      : A.detailSort === "sources" ? r.g.sources.join(" ")
+      : A.detailSort === "measure" ? aMeasureText(r.e) : r.name;
+    return value(a).localeCompare(value(b), LANG, { numeric: true }) * detailDir || a.name.localeCompare(b.name, LANG);
+  });
+  return { base, groups, combos: comboRows, sources, matrix, rows, total, plus2, plus5 };
+}
+
+function aBadges(sources) { return sources.map((s) => `<span class="a-src a-src-${s.toLowerCase()}">${s}</span>`).join(""); }
+function aMeasureText(e) { return aMeasures(e).map((m) => t("m_" + m)).join("; "); }
+function aIdentifier(e) {
+  const imo = aImo(e); if (imo) return "IMO " + imo;
+  if (e.dob) return e.dob;
+  const id = (e.identifiers || []).find((x) => /tax|fiscal|registration|passport|national id|инн|огрн/i.test(x));
+  return id || "—";
+}
+function aRenderChips() {
+  const box = a$("aChips"), items = [];
+  const add = (key, label, value) => items.push({ key, label, value: String(value) });
+  if (A.type) add("type", t("f_type"), t("t_" + A.type));
+  if (A.source) add("source", t("f_source"), A.source);
+  if (A.measure) add("measure", t("f_measure"), t("m_" + A.measure));
+  if (A.country) add("country", t("f_country"), A.country === "ZZ" ? t("country_unknown") : `${countryName(A.country)} (${A.country})`);
+  if (A.date) {
+    let value = a$("aDate").selectedOptions[0]?.textContent || t("a_custom");
+    if (A.date === "custom" && (A.from || A.to)) {
+      const parts = [];
+      if (A.from) parts.push(`${t("a_from")} ${A.from.split("-").reverse().join(".")}`);
+      if (A.to) parts.push(`${t("a_to")} ${A.to.split("-").reverse().join(".")}`);
+      value += ": " + parts.join(" · ");
+    }
+    add("date", t("a_date"), value);
+  }
+  if (A.min !== 1) add("min", t("a_min_lists"), `${A.min}+`);
+  if (A.exclude) add("exclude", t("a_exclude"), A.exclude);
+  if (A.combo) add("combo", t("a_selected_combo"), A.combo.split("|").join(" + "));
+  if (A.pair) add("pair", t("a_selected_pair"), A.pair.join(" + "));
+  box.innerHTML = items.map((x) => `<span class="chip"><span class="k">${esc(x.label)}</span>${esc(x.value)}<button type="button" data-f="${x.key}" aria-label="${esc(t("a_remove_filter"))}: ${esc(x.label)}">×</button></span>`).join("") +
+    (items.length ? `<button class="reset" type="button">${t("reset_all")}</button>` : "");
+  box.querySelectorAll(".chip button").forEach((b) => b.addEventListener("click", () => {
+    const key = b.dataset.f;
+    if (key === "combo" || key === "pair") aResetSelection();
+    else if (key === "date") {
+      A.date = ""; A.from = ""; A.to = "";
+      a$("aDate").value = ""; a$("aDateFrom").value = ""; a$("aDateTo").value = "";
+      a$("aCustomDates").hidden = true; aResetSelection();
+    } else if (key === "min") { A.min = 1; a$("aMin").value = "1"; aResetSelection(); }
+    else {
+      A[key] = "";
+      const id = "a" + key[0].toUpperCase() + key.slice(1);
+      if (a$(id)) a$(id).value = "";
+      aResetSelection();
+    }
+    renderAnalytics();
+  }));
+  box.querySelector(".reset")?.addEventListener("click", aResetAll);
+}
+
+function aRenderStats(v) {
+  const cards = [
+    [v.total, t(A.mode === "objects" ? "a_total_objects" : "a_total_records"), ""],
+    [v.plus2, t("a_2plus"), v.total ? (v.plus2 / v.total * 100).toFixed(1).replace(".", LANG === "ru" ? "," : ".") + "%" : "0%"],
+    [v.plus5, t("a_5plus"), ""],
+    [v.combos.length, t("a_combos_n"), `${v.sources.length} ${t("a_sources_n")}`],
+  ];
+  a$("aStats").innerHTML = cards.map(([n, l, d]) => `<div class="a-stat"><div class="n">${fmt.format(n)}</div><div class="l">${l}</div>${d ? `<div class="d">${d}</div>` : ""}</div>`).join("");
+}
+function aRenderCombos(v) {
+  const arrow = A.sortDir === "desc" ? "↓" : "↑";
+  a$("aSortBy").value = A.sortBy;
+  a$("aSortDir").innerHTML = `${t(A.mode === "objects" ? "a_sort_objects" : "a_records")} ${A.sortBy === "objects" ? `<b>${arrow}</b>` : ""}`;
+  a$("aSourceDir").innerHTML = `${t("a_sources")} ${A.sortBy === "lists" ? `<b>${arrow}</b>` : ""}`;
+  const max = Math.max(1, ...v.combos.map((c) => c.count));
+  const rows = v.combos.map((c) => `<button type="button" class="a-combo${A.combo === c.key ? " on" : ""}" data-key="${esc(c.key)}"><span class="a-combo-src">${aBadges(c.sources)}</span><span class="a-count">${fmt.format(c.count)}</span><span class="a-share"><span class="a-track"><i style="width:${Math.max(1, c.count / max * 100)}%"></i></span><span>${(v.total ? c.count / v.total * 100 : 0).toFixed(1).replace(".", LANG === "ru" ? "," : ".")}%</span></span></button>`).join("");
+  const total = `<div class="a-combo-total"><span>${t("a_total")}</span><span class="a-count">${fmt.format(v.total)}</span><span class="a-share"><span class="a-track"><i style="width:100%"></i></span><span>${v.total ? "100" : "0"}%</span></span></div>`;
+  a$("aCombos").innerHTML = v.combos.length ? rows + total : `<div class="empty">${t("a_no_data")}</div>`;
+  a$("aCombos").querySelectorAll(".a-combo").forEach((b) => b.addEventListener("click", () => { A.combo = A.combo === b.dataset.key ? "" : b.dataset.key; A.pair = null; A.page = 1; renderAnalytics(); }));
+}
+function aRenderMatrix(v) {
+  a$("aMatrixMode").textContent = t(A.matrixPct ? "a_counts" : "a_percent");
+  if (!v.sources.length) { a$("aMatrix").innerHTML = `<div class="empty">${t("a_no_data")}</div>`; return; }
+  const vals = [...v.matrix.values()], max = Math.max(1, ...vals);
+  let html = `<div class="a-matrix-grid" style="--a-n:${v.sources.length}"><span></span>${v.sources.map((s) => `<span class="a-mh">${s}</span>`).join("")}`;
+  for (const a of v.sources) {
+    html += `<span class="a-mh a-mr">${a}</span>`;
+    for (const b of v.sources) {
+      if (a === b) { html += `<span class="a-cell diag">—</span>`; continue; }
+      const n = v.matrix.get(a + "|" + b) || 0, ratio = n / max, pct = 8 + Math.sqrt(ratio) * 72;
+      const selected = A.pair && A.pair.includes(a) && A.pair.includes(b);
+      html += `<button type="button" class="a-cell${ratio > .55 ? " hot" : ""}${selected ? " on" : ""}" data-a="${a}" data-b="${b}" style="background:color-mix(in srgb,var(--accent) ${pct}%,var(--panel))" title="${a} + ${b}: ${fmt.format(n)}">${A.matrixPct ? (v.total ? n / v.total * 100 : 0).toFixed(1) + "%" : fmt.format(n)}</button>`;
+    }
+  }
+  a$("aMatrix").innerHTML = html + "</div>";
+  a$("aMatrix").querySelectorAll("button.a-cell").forEach((b) => b.addEventListener("click", () => { const pair = [b.dataset.a, b.dataset.b].sort(aSrcSort); A.pair = A.pair && A.pair.join("|") === pair.join("|") ? null : pair; A.combo = ""; A.page = 1; renderAnalytics(); }));
+}
+function aRenderDetails(v) {
+  const pages = Math.max(1, Math.ceil(v.rows.length / A_PAGE_SIZE)); A.page = Math.min(A.page, pages);
+  const start = (A.page - 1) * A_PAGE_SIZE, pageRows = v.rows.slice(start, start + A_PAGE_SIZE);
+  a$("aDetailTitle").textContent = A.combo ? t("a_selected_combo") : A.pair ? t("a_selected_pair") : t(A.mode === "objects" ? "a_all_objects" : "a_all_records");
+  a$("aDetailMeta").textContent = `${t("a_shown")} ${v.rows.length ? start + 1 : 0}–${Math.min(start + A_PAGE_SIZE, v.rows.length)} ${t("a_of")} ${fmt.format(v.rows.length)}`;
+  a$("aClearSelection").hidden = !A.combo && !A.pair;
+  const columns = [["name", "a_object"], ["type", "f_type"], ["identifier", "a_identifier"], ["sources", "a_sources"], ["measure", "f_measure"], ["date", "a_date"]];
+  const head = columns.map(([key, label]) => {
+    const on = A.detailSort === key, arrow = on ? (A.detailDir === "asc" ? "↑" : "↓") : "";
+    return `<th${on ? ` aria-sort="${A.detailDir === "asc" ? "ascending" : "descending"}"` : ""}><button type="button" class="a-th-sort${on ? " on" : ""}" data-sort="${key}">${esc(t(label))}<span>${arrow}</span></button></th>`;
+  }).join("") + "<th></th>";
+  a$("aTable").innerHTML = `<thead><tr>${head}</tr></thead><tbody>${pageRows.length ? pageRows.map((r) => `<tr><td class="a-name">${esc(r.name)}</td><td>${t("t_" + r.type)}</td><td class="a-id" title="${esc(aIdentifier(r.e))}">${esc(aIdentifier(r.e))}</td><td><span class="a-row-src">${aBadges(r.g.sources)}</span></td><td class="a-measure" title="${esc(aMeasureText(r.e))}"><span class="a-row-measures">${bMeasureBadges(aMeasures(r.e))}</span></td><td class="a-date">${r.date ? r.date.split("-").reverse().join(".") : "—"}</td><td><button class="a-open" type="button" data-id="${esc(r.record.id)}">${t("a_open")} →</button></td></tr>`).join("") : `<tr><td colspan="7" class="empty">${t("a_no_data")}</td></tr>`}</tbody>`;
+  bInitColResize(a$("aTable"));
+  a$("aTable").querySelectorAll(".a-th-sort").forEach((b) => b.addEventListener("click", () => {
+    const key = b.dataset.sort;
+    A.detailDir = A.detailSort === key ? (A.detailDir === "asc" ? "desc" : "asc") : (key === "date" ? "desc" : "asc");
+    A.detailSort = key; A.page = 1; renderAnalytics();
+  }));
+  a$("aTable").querySelectorAll(".a-open").forEach((b) => b.addEventListener("click", () => aOpenScreening(b.dataset.id)));
+  a$("aPager").innerHTML = pages > 1 ? `<button class="btn" id="aPrev" ${A.page === 1 ? "disabled" : ""}>← ${t("a_prev")}</button><span>${A.page} / ${pages}</span><button class="btn" id="aNext" ${A.page === pages ? "disabled" : ""}>${t("a_next")} →</button>` : "";
+  if (pages > 1) { a$("aPrev").addEventListener("click", () => { A.page--; renderAnalytics(); }); a$("aNext").addEventListener("click", () => { A.page++; renderAnalytics(); }); }
+}
+
+function renderAnalytics() {
+  if (!A_SELECTS_READY) aFillSelects();
+  if (!ALL) { a$("aStatus").textContent = t("a_loading"); return; }
+  const v = A_VIEW = aCompute();
+  a$("aStatus").textContent = `${t("a_ready")} · ${fmt.format(ALL.length)} ${t("a_records").toLowerCase()}`;
+  a$("aMode").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.mode === A.mode));
+  aRenderChips(); aRenderStats(v); aRenderCombos(v); aRenderMatrix(v); aRenderDetails(v);
+}
+function aResetSelection() { A.combo = ""; A.pair = null; A.page = 1; }
+function aResetAll() {
+  Object.assign(A, { type: "", source: "", measure: "", country: "", date: "", from: "", to: "", min: 1, exclude: "", combo: "", pair: null, page: 1 });
+  aFillSelects(); renderAnalytics();
+}
+function aOpenScreening(id) {
+  const e = (ALL || []).find((x) => x.id === id); if (!e) return;
+  searchSeq++; qEl.value = e.name; results = [[1, e]]; selected = 0; rFilter = "all"; qSyncClear();
+  document.getElementById("fSource").value = ""; document.getElementById("fType").value = "";
+  advEls.dob.value = ""; advEls.doc.value = ""; advEls.imo.value = ""; advEls.country.value = ""; refreshAdvN();
+  location.hash = "#/screening"; renderResults(); renderDetail(); metaEl.textContent = `1 ${t("results_n")}`;
+}
+function aExportXlsx() {
+  if (!A_VIEW || !window.XLSX) return;
+  const v = A_VIEW, objectMode = A.mode === "objects";
+  const rows = [[t("a_object"), t("f_type"), t("a_identifier"), t("a_sources"), t("f_country"), t("f_measure"), t("a_date"), ...(!objectMode ? [t("f_source"), "ID"] : ["ID"])]];
+  for (const r of v.rows) rows.push([r.name, t("t_" + r.type), aIdentifier(r.e), r.g.sources.join(", "), (r.e.countries || []).map(countryName).join(", "), aMeasureText(r.e), r.date, ...(!objectMode ? [r.record.source, r.record.id] : [r.record.id])]);
+  const combos = [[t("a_sources"), t(objectMode ? "a_objects" : "a_records"), t("a_share")]];
+  for (const c of v.combos) combos.push([c.sources.join(" + "), c.count, v.total ? c.count / v.total : 0]);
+  const pairs = [[t("a_sources") + " 1", t("a_sources") + " 2", t(objectMode ? "a_objects" : "a_records"), t("a_share")]];
+  for (let i = 0; i < v.sources.length; i++) for (let j = i + 1; j < v.sources.length; j++) { const a = v.sources[i], b = v.sources[j], n = v.matrix.get(a + "|" + b) || 0; pairs.push([a, b, n, v.total ? n / v.total : 0]); }
+  const wb = XLSX.utils.book_new();
+  const sh1 = XLSX.utils.aoa_to_sheet(rows), sh2 = XLSX.utils.aoa_to_sheet(combos), sh3 = XLSX.utils.aoa_to_sheet(pairs);
+  sh1["!cols"] = [{ wch: 38 }, { wch: 16 }, { wch: 30 }, { wch: 28 }, { wch: 24 }, { wch: 42 }, { wch: 14 }, { wch: 14 }, { wch: 24 }];
+  sh2["!cols"] = [{ wch: 42 }, { wch: 16 }, { wch: 14 }]; sh3["!cols"] = [{ wch: 14 }, { wch: 14 }, { wch: 16 }, { wch: 14 }];
+  for (let r = 1; r < combos.length; r++) sh2["C" + (r + 1)].z = "0.0%";
+  for (let r = 1; r < pairs.length; r++) sh3["D" + (r + 1)].z = "0.0%";
+  XLSX.utils.book_append_sheet(wb, sh1, t(objectMode ? "a_sheet_objects" : "a_sheet_records"));
+  XLSX.utils.book_append_sheet(wb, sh2, t("a_sheet_combos")); XLSX.utils.book_append_sheet(wb, sh3, t("a_sheet_pairs"));
+  XLSX.writeFile(wb, `sanctionswatch-analytics-${aLocalISO(new Date())}.xlsx`);
+}
+
+[["aType", "type"], ["aSource", "source"], ["aMeasure", "measure"], ["aCountry", "country"], ["aExclude", "exclude"]].forEach(([id, key]) => a$(id).addEventListener("change", (e) => { A[key] = e.target.value; aResetSelection(); renderAnalytics(); }));
+a$("aMin").addEventListener("change", (e) => { A.min = +e.target.value; aResetSelection(); renderAnalytics(); });
+a$("aDate").addEventListener("change", (e) => { A.date = e.target.value; a$("aCustomDates").hidden = A.date !== "custom"; aResetSelection(); renderAnalytics(); });
+[["aDateFrom", "from"], ["aDateTo", "to"]].forEach(([id, key]) => a$(id).addEventListener("change", (e) => { A[key] = e.target.value; aResetSelection(); renderAnalytics(); }));
+a$("aSortBy").addEventListener("change", (e) => { A.sortBy = e.target.value; renderAnalytics(); });
+a$("aSortDir").addEventListener("click", () => { if (A.sortBy === "objects") A.sortDir = A.sortDir === "desc" ? "asc" : "desc"; else A.sortBy = "objects"; renderAnalytics(); });
+a$("aSourceDir").addEventListener("click", () => { if (A.sortBy === "lists") A.sortDir = A.sortDir === "desc" ? "asc" : "desc"; else A.sortBy = "lists"; renderAnalytics(); });
+a$("aMatrixMode").addEventListener("click", () => { A.matrixPct = !A.matrixPct; renderAnalytics(); });
+a$("aClearSelection").addEventListener("click", () => { aResetSelection(); renderAnalytics(); });
+a$("aExport").addEventListener("click", aExportXlsx);
+a$("aMode").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { A.mode = b.dataset.mode; A.page = 1; renderAnalytics(); }));
 
 /* ---------- changelog ---------- */
 let changelogLoaded = false;
@@ -1471,7 +1830,7 @@ function bGuess() {
 
 // --- UI сопоставления ---
 const B_FIELDS = ["name", "id", "dob", "country"];
-const B_TYPES = ["any", "vessel", "entity", "person", "aircraft"];
+const B_TYPES = ["any", "vessel", "entity", "person", "aircraft", "crypto"];
 function bGuessType(guess) { // авто-тип: заголовок → содержимое колонок
   const hId = guess.id >= 0 ? norm(bHeaders[guess.id] || "") : "";
   const hName = guess.name >= 0 ? norm(bHeaders[guess.name] || "") : "";
@@ -1696,9 +2055,9 @@ function bDetailRow(r, i) {
   const matches = bResultMatches(r);
   return `<tr class="b-detail-row"><td colspan="10"><div class="b-details">
     <div class="b-details-head"><span class="b-details-title">${t("b_all_matches")}<button class="info-i adv-info b-detail-info" type="button" data-tip="b_detail_note" data-place="below" aria-label="i"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="12" y1="10.5" x2="12" y2="16.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.2" r="1.3" fill="currentColor"/></svg></button></span><span class="muted small">${matches.length} ${t("b_matches_n")} · ${bSources(matches).length} ${t("b_lists_n")}</span></div>
-    <div class="tblwrap b-detail-scroll"><table class="b-detailtbl"><thead><tr><th>${t("b_th_source")}</th><th>${t("b_th_match")} / ${t("b_th_record_id")}</th><th>${t("b_th_ids")}</th><th>${t("b_th_basis")}</th><th>${t("b_th_date")}</th><th>${t("b_th_measures")}</th><th>${t("b_th_programs")}</th></tr></thead><tbody>${matches.map((m) => {
+    <div class="tblwrap b-detail-scroll"><table class="b-detailtbl fixed"><colgroup><col style="width:8%"><col style="width:18%"><col style="width:13%"><col style="width:10%"><col style="width:9%"><col style="width:18%"><col style="width:24%"></colgroup><thead><tr><th>${t("b_th_source")}</th><th>${t("b_th_match")} / ${t("b_th_record_id")}</th><th>${t("b_th_ids")}</th><th>${t("b_th_basis")}</th><th>${t("b_th_date")}</th><th>${t("b_th_measures")}</th><th>${t("b_th_programs")}</th></tr></thead><tbody>${matches.map((m) => {
       const e = m.e;
-      return `<tr><td><span class="b-src">${esc(e.source)}</span></td><td><div class="b-detail-name">${esc(e.name)}</div><div class="muted small mono">${esc(e.id)}</div></td><td>${bDetailIds(e)}</td><td><span class="b-basis${m.idm ? " exact" : ""}">${esc(bBasis(m))}</span><div class="muted small">${Math.round(m.score * 100)}%</div></td><td class="mono">${e.listed_on ? esc(e.listed_on) : "—"}</td><td>${bMeasureBadges(bMeasures([m]))}</td><td>${esc((e.programs || []).join(", ") || "—")}</td></tr>`;
+      return `<tr><td>${aBadges([e.source])}</td><td><div class="b-detail-name">${esc(e.name)}</div><div class="muted small mono">${esc(e.id)}</div></td><td>${bDetailIds(e)}</td><td><span class="b-basis${m.idm ? " exact" : ""}">${esc(bBasis(m))}</span><div class="muted small">${Math.round(m.score * 100)}%</div></td><td class="mono">${e.listed_on ? esc(e.listed_on) : "—"}</td><td>${bMeasureBadges(bMeasures([m]))}</td><td>${esc((e.programs || []).join(", ") || "—")}</td></tr>`;
     }).join("")}</tbody></table></div></div></td></tr>`;
 }
 function bRender() {
@@ -1729,7 +2088,7 @@ function bRender() {
       const main = `<tr class="b-mainrow${r.e ? " expandable" : ""}" data-row="${i}"><td class="muted">${i + 2}</td><td>${cell}</td>` +
         `<td><span class="bst ${r.status}">${t("b_st_" + r.status)}</span></td>` +
         `<td class="num">${r.score ? Math.round(r.score * 100) + "%" : "—"}${r.e ? `<div class="b-basis${r.idm ? " exact" : ""}">${esc(r.idm ? t(r.basis === "imo" ? "b_basis_imo" : "b_basis_id") : t("b_basis_name"))}</div>` : ""}</td>` +
-        `<td>${matchCell}</td><td>${sources.length ? `<div class="b-sources">${sources.map((s) => `<span class="b-src">${esc(s)}</span>`).join("")}</div><div class="muted small">${sources.length} ${pluralLists(sources.length)}</div>` : ""}</td><td>${r.e ? esc(t("t_" + r.e.type) || r.e.type) : ""}</td>` +
+        `<td>${matchCell}</td><td>${sources.length ? `<div class="b-sources">${aBadges(sources)}</div><div class="muted small">${sources.length} ${pluralLists(sources.length)}</div>` : ""}</td><td>${r.e ? esc(t("t_" + r.e.type) || r.e.type) : ""}</td>` +
         `<td class="mono">${dates.length === 1 ? esc(dates[0]) : dates.length > 1 ? `<span class="muted">${t("b_in_details")}</span>` : "—"}</td>` +
         `<td>${pr.length ? `<span title="${esc(pr.join(", "))}">${esc(pr.slice(0, 2).map((p) => p.length > 60 ? p.slice(0, 60) + "…" : p).join(", "))}${pr.length > 2 ? ` <span class="muted">+${pr.length - 2}</span>` : ""}</span>` : "—"}</td>` +
         `<td>${bMeasureBadges(ms)}</td></tr>`;
@@ -1750,8 +2109,9 @@ function bRender() {
 
 // --- регулируемая ширина столбцов (перетаскивание границы в заголовке) ---
 function bInitColResize(tbl = bEls.resTable) {
-  // таблица перерисована (фильтры/новый прогон): сбрасываем фиксированный режим
-  tbl.classList.remove("fixed");
+  // Основная таблица перерисована: сбрасываем ручные ширины.
+  // У детализации фиксированная сетка нужна всегда, чтобы заполнять контейнер.
+  if (!tbl.classList.contains("b-detailtbl")) tbl.classList.remove("fixed");
   tbl.style.width = "";
   tbl.querySelectorAll(".colrsz").forEach((h) => h.remove());
   const ths = [...tbl.querySelector("tr").querySelectorAll(":scope > th")];
@@ -1949,14 +2309,16 @@ async function boot() {
       box.innerHTML = `<span class="loadnote">${t("filters_loading")} ${Math.round(f * 100)}%</span>`;
     }
   }).then((pool) => {
-    ALL = pool; XL = null; buildXref(); fillAdvCountries(); refreshBRun();
+    ALL = pool; XL = null; DEDUP_KEYS = null; A_GROUPS = null; buildDedup(); buildXref(); fillAdvCountries(); aFillSelects(); refreshBRun();
     renderDashboard();
+    if (document.getElementById("view-analytics").classList.contains("active")) renderAnalytics();
   }).catch(() => { /* фильтры останутся выключенными, дашборд работает по снапшоту */ });
 }
 document.getElementById("langToggle").addEventListener("click", () => {
   LANG = LANG === "ru" ? "en" : "ru";
   localStorage.setItem("sw_lang", LANG);
-  applyI18n(); fillScreenSelects(); fillAdvCountries(); renderDashboard(); renderSources(); renderResults(); renderDetail();
+  applyI18n(); fillScreenSelects(); fillAdvCountries(); aFillSelects(); renderDashboard(); renderSources(); renderResults(); renderDetail();
+  if (document.getElementById("view-analytics").classList.contains("active")) renderAnalytics();
   if (bResults) bRender();
   changelogLoaded = false; if (document.getElementById("view-changelog").classList.contains("active")) renderChangelog();
 });
