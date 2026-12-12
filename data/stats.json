@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-11T15:38:23+00:00",
- "total": 55518,
- "unique_subjects": 43751,
+ "generated_at": "2026-12-12T15:00:44+00:00",
+ "total": 55520,
+ "unique_subjects": 43753,
  "by_source": {
   "US": 20121,
-  "CH": 8421,
+  "CH": 8423,
   "UK": 6475,
   "EU": 6333,
   "CA": 5741,
@@ -16,13 +16,13 @@
  "by_type": {
   "person": 29656,
   "entity": 20765,
-  "vessel": 4729,
+  "vessel": 4731,
   "aircraft": 342,
   "crypto": 26
  },
  "by_country": {
   "RU": 20861,
-  "ZZ": 10816,
+  "ZZ": 10818,
   "IR": 3645,
   "UA": 1749,
   "CN": 1658,
@@ -32,7 +32,7 @@
   "AE": 1118,
   "KP": 998,
   "AF": 916,
-  "IQ": 789,
+  "IQ": 790,
   "MM": 752,
   "TR": 524,
   "VE": 494,
@@ -56,7 +56,7 @@
   "CY": 157,
   "SG": 155,
   "EG": 145,
-  "IT": 144,
+  "IT": 143,
   "US": 141,
   "Democratic People'S Republic Of Korea": 141,
   "RW": 139,
@@ -100,8 +100,8 @@
   "Ирак": 496,
   "Кибер": 495,
   "Афганистан": 284,
+  "Ливия": 265,
   "Судан / Юж. Судан": 264,
-  "Ливия": 263,
   "Куба": 188,
   "Балканы": 184,
   "Никарагуа": 176,
@@ -110,7 +110,7 @@
   "Китай / Синьцзян / Гонконг": 81
  },
  "by_measure": {
-  "blocking": 54361,
+  "blocking": 54363,
   "secondary": 12455,
   "port_ban": 671,
   "non_sdn": 486,
@@ -147,7 +147,7 @@
   "2023": 12433,
   "2024": 6918,
   "2025": 6165,
-  "2026": 5258
+  "2026": 5260
  },
  "by_year_official": {
   "2000": 2,
@@ -183,7 +183,7 @@
   "2023": 11805,
   "2024": 6369,
   "2025": 4615,
-  "2026": 4377
+  "2026": 4379
  },
  "by_year_note": "official: UK/UN designation dates; os: OpenSanctions first_seen proxy (tracking started 2022-2024, so pre-2022 os years mean 'not earlier than')",
  "sources": {

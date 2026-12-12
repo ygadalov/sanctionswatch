@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T15:38:23+00:00",
+ "generated_at": "2026-12-12T15:00:44+00:00",
  "guard": "",
  "sources": {
   "US": {
@@ -78,7 +78,7 @@
    "name": "SECO Sanctions (Швейцария)",
    "url": "https://data.opensanctions.org/datasets/latest/ch_seco_sanctions/targets.simple.csv",
    "status": "ok",
-   "records": 8421,
+   "records": 8423,
    "error": "",
    "note": "",
    "cached": false
@@ -87,7 +87,7 @@
    "name": "OpenSanctions SECO full FTM (IMO из notes/referents)",
    "url": "https://data.opensanctions.org/datasets/latest/ch_seco_sanctions/entities.ftm.json",
    "status": "ok",
-   "records": 697,
+   "records": 699,
    "error": "",
    "note": "вспомогательный"
   },
