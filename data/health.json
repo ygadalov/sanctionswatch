@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-14T14:46:25+00:00",
+ "generated_at": "2026-12-15T19:47:46+00:00",
  "guard": "",
  "sources": {
   "US": {
    "name": "OFAC SDN + Consolidated (США)",
    "url": "https://sanctionslistservice.ofac.treas.gov/api/download/sdn.xml",
    "status": "ok",
-   "records": 19635,
+   "records": 19643,
    "error": "",
    "note": "",
    "cached": false
@@ -15,7 +15,7 @@
    "name": "UK Sanctions List (Великобритания)",
    "url": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml",
    "status": "ok",
-   "records": 6476,
+   "records": 6480,
    "error": "",
    "note": "",
    "cached": false
@@ -33,7 +33,7 @@
    "name": "EU Consolidated FSF (ЕС)",
    "url": "https://data.opensanctions.org/datasets/latest/eu_fsf/targets.simple.csv",
    "status": "ok",
-   "records": 6333,
+   "records": 6332,
    "error": "",
    "note": "",
    "cached": false
@@ -42,7 +42,7 @@
    "name": "EU Designated Vessels, ст. 3s Регл. 833/2014 (ЕС, теневой флот)",
    "url": "https://data.opensanctions.org/datasets/latest/eu_journal_sanctions/targets.simple.csv",
    "status": "ok",
-   "records": 671,
+   "records": 672,
    "error": "",
    "note": "",
    "cached": false
@@ -60,7 +60,7 @@
    "name": "MOF Economic Sanctions (Япония)",
    "url": "https://data.opensanctions.org/datasets/latest/jp_mof_sanctions/targets.simple.csv",
    "status": "ok",
-   "records": 2834,
+   "records": 2833,
    "error": "",
    "note": "",
    "cached": false
@@ -78,7 +78,7 @@
    "name": "SECO Sanctions (Швейцария)",
    "url": "https://data.opensanctions.org/datasets/latest/ch_seco_sanctions/targets.simple.csv",
    "status": "ok",
-   "records": 8423,
+   "records": 8422,
    "error": "",
    "note": "",
    "cached": false
