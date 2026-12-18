@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-17T06:26:16+00:00",
+ "generated_at": "2026-12-18T05:47:46+00:00",
  "guard": "",
  "sources": {
   "US": {
    "name": "OFAC SDN + Consolidated (США)",
    "url": "https://sanctionslistservice.ofac.treas.gov/api/download/sdn.xml",
    "status": "ok",
-   "records": 19618,
+   "records": 19617,
    "error": "",
    "note": "",
    "cached": false
@@ -42,7 +42,7 @@
    "name": "EU Designated Vessels, ст. 3s Регл. 833/2014 (ЕС, теневой флот)",
    "url": "https://data.opensanctions.org/datasets/latest/eu_journal_sanctions/targets.simple.csv",
    "status": "ok",
-   "records": 672,
+   "records": 734,
    "error": "",
    "note": "",
    "cached": false
@@ -78,7 +78,7 @@
    "name": "SECO Sanctions (Швейцария)",
    "url": "https://data.opensanctions.org/datasets/latest/ch_seco_sanctions/targets.simple.csv",
    "status": "ok",
-   "records": 8422,
+   "records": 8429,
    "error": "",
    "note": "",
    "cached": false
