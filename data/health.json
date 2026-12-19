@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-18T05:47:46+00:00",
+ "generated_at": "2026-12-19T05:38:42+00:00",
  "guard": "",
  "sources": {
   "US": {
    "name": "OFAC SDN + Consolidated (США)",
    "url": "https://sanctionslistservice.ofac.treas.gov/api/download/sdn.xml",
    "status": "ok",
-   "records": 19617,
+   "records": 19635,
    "error": "",
    "note": "",
    "cached": false
@@ -78,7 +78,7 @@
    "name": "SECO Sanctions (Швейцария)",
    "url": "https://data.opensanctions.org/datasets/latest/ch_seco_sanctions/targets.simple.csv",
    "status": "ok",
-   "records": 8429,
+   "records": 8426,
    "error": "",
    "note": "",
    "cached": false
@@ -104,7 +104,7 @@
    "name": "OpenSanctions SDN-зеркало (даты first_seen для судов US)",
    "url": "https://data.opensanctions.org/datasets/latest/us_ofac_sdn/targets.simple.csv",
    "status": "ok",
-   "records": 2152,
+   "records": 2140,
    "error": "",
    "note": "вспомогательный"
   }
