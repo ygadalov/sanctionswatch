@@ -38,7 +38,6 @@ const I18N = {
     q_ph: "Имя, компания, судно, ИНН, IMO…",
     all_sources: "Все источники", all_types: "Все типы",
     log_title: "Журнал изменений списков",
-    log_hint: "Каждое обновление пайплайна фиксирует, какие записи добавлены или удалены в каждом источнике. Это основа аудит-трейла. Полный перечень имён — в выгрузке CSV.",
     src_title: "Источники данных",
     src_note: "US (SDN + Consolidated non-SDN) / UK / UN загружаются напрямую из официальных реестров. EU / EUMARE / AU / JP / CA / CH — через нормализацию OpenSanctions (обновляется ежедневно из официальных списков; EUMARE — суда под ст. 3s Регл. ЕС 833/2014, транскрипция аннексов EUR-Lex). Скрининг для юридически значимых решений сверяйте с первоисточником.",
     foot_data: "Данные: OFAC · FCDO · ЕС · ООН · GAC · SECO · DFAT · MOF. Обновление ежедневно ночью (МСК).",
@@ -71,6 +70,23 @@ const I18N = {
     t_person: "Физлицо", t_entity: "Организация", t_vessel: "Судно", t_aircraft: "Возд. судно", t_crypto: "Криптокошелёк", t_unknown: "Прочее",
     added: "добавлено", removed: "удалено", initial_load: "Первичная загрузка данных",
     log_csv: "Скачать CSV",
+    log_eyebrow: "Аудит-трейл данных",
+    log_hint: "Обновления источников, добавленные и удалённые записи.",
+    log_search: "Имя или ID записи", log_all_sources: "Все источники", log_all_actions: "Все действия",
+    log_period_7: "За 7 дней", log_period_30: "За 30 дней", log_period_all: "За всё время",
+    log_added_only: "Только добавленные", log_removed_only: "Только удалённые",
+    log_by_dates: "По датам", log_by_sources: "По источникам", log_reset: "Сбросить",
+    log_group_dates: "Сгруппировано по обновлениям", log_group_sources: "Сгруппировано по источникам",
+    log_updates_7: "обновлений за 7 дней", log_updates_30: "обновлений за 30 дней", log_updates_all: "обновлений за всё время",
+    log_added_records: "добавлено записей", log_removed_records: "удалено записей", log_active_sources: "активных источников",
+    log_date_time: "Дата и время", log_sources: "Источники", log_added: "Добавлено", log_removed: "Удалено",
+    log_activity: "Активность", log_activity_7: "Активность за 7 дней", log_activity_30: "Активность за 30 дней", log_activity_all: "Активность за всё время",
+    log_activity_hint: "Добавления и удаления по источникам", log_quick: "Быстрый просмотр",
+    log_note: "Нажатие на строку открывает имена здесь. Поиск находит конкретную запись по имени или ID во всём журнале.",
+    log_show_all: "Показать все записи", log_showing: "Показано", log_of: "из", log_updates_n: "обновлений",
+    log_no_data: "Нет записей по выбранным условиям.", log_no_names: "Нет имён для отображения.",
+    log_drawer_update: "Записи обновления", log_drawer_source: "Записи источника", log_drawer_search: "Поиск внутри списка",
+    log_sources_n: "источников", log_without_removals: "без удалений", log_without_additions: "без добавлений",
     country_unknown: "Без страны", lang_btn: "EN",
     col_name: "Название", col_count: "Записей", col_url: "URL", col_fmt: "Формат", col_status: "Статус",
     hs_ok: "OK", hs_stale: "кеш (сбой загрузки)", hs_failed: "недоступен", hs_checked: "Проверка источников",
@@ -172,7 +188,6 @@ const I18N = {
     q_ph: "Name, company, vessel, tax ID, IMO…",
     all_sources: "All sources", all_types: "All types",
     log_title: "List changelog",
-    log_hint: "Every pipeline run records which entries were added or removed in each source. This is the audit-trail foundation. The CSV export contains the full list of names.",
     src_title: "Data sources",
     src_note: "US (SDN + Consolidated non-SDN) / UK / UN are fetched directly from official registers. EU / EUMARE / AU / JP / CA / CH come via OpenSanctions normalization (updated daily from official lists; EUMARE — vessels under Art. 3s of Reg. 833/2014, transcribed from EUR-Lex annexes). For legally significant decisions, verify against the primary source.",
     foot_data: "Data: OFAC · FCDO · EU · UN · GAC · SECO · DFAT · MOF. Refreshed nightly (MSK).",
@@ -205,6 +220,23 @@ const I18N = {
     t_person: "Individual", t_entity: "Entity", t_vessel: "Vessel", t_aircraft: "Aircraft", t_crypto: "Crypto wallet", t_unknown: "Other",
     added: "added", removed: "removed", initial_load: "Initial data load",
     log_csv: "Download CSV",
+    log_eyebrow: "Data audit trail",
+    log_hint: "Source updates, added and removed entries.",
+    log_search: "Entry name or ID", log_all_sources: "All sources", log_all_actions: "All actions",
+    log_period_7: "Last 7 days", log_period_30: "Last 30 days", log_period_all: "All time",
+    log_added_only: "Added only", log_removed_only: "Removed only",
+    log_by_dates: "By date", log_by_sources: "By source", log_reset: "Reset",
+    log_group_dates: "Grouped by update", log_group_sources: "Grouped by source",
+    log_updates_7: "updates in 7 days", log_updates_30: "updates in 30 days", log_updates_all: "updates all time",
+    log_added_records: "entries added", log_removed_records: "entries removed", log_active_sources: "active sources",
+    log_date_time: "Date and time", log_sources: "Sources", log_added: "Added", log_removed: "Removed",
+    log_activity: "Activity", log_activity_7: "Activity · 7 days", log_activity_30: "Activity · 30 days", log_activity_all: "Activity · all time",
+    log_activity_hint: "Additions and removals by source", log_quick: "Quick preview",
+    log_note: "Select a row to preview names here. Search finds an entry by name or ID across the changelog.",
+    log_show_all: "Show all entries", log_showing: "Showing", log_of: "of", log_updates_n: "updates",
+    log_no_data: "No entries match the selected conditions.", log_no_names: "No names to display.",
+    log_drawer_update: "Update entries", log_drawer_source: "Source entries", log_drawer_search: "Search within this list",
+    log_sources_n: "sources", log_without_removals: "no removals", log_without_additions: "no additions",
     country_unknown: "No country", lang_btn: "RU",
     col_name: "Name", col_count: "Entries", col_url: "URL", col_fmt: "Format", col_status: "Status",
     hs_ok: "OK", hs_stale: "cache (fetch failed)", hs_failed: "unavailable", hs_checked: "Sources checked",
@@ -1666,46 +1698,263 @@ a$("aMode").querySelectorAll("button").forEach((b) => b.addEventListener("click"
 
 /* ---------- changelog ---------- */
 let changelogLoaded = false;
-let CHANGELOG = []; // распарсенные записи журнала (для CSV-выгрузки)
-async function renderChangelog() {
-  if (changelogLoaded) return;
-  changelogLoaded = true;
-  const box = document.getElementById("changelog");
-  try {
-    const txt = await (await fetch("data/changelog.jsonl")).text();
-    const lines = txt.trim().split("\n").filter(Boolean).map(JSON.parse).reverse();
-    CHANGELOG = lines;
-    if (!lines.length) { box.innerHTML = `<div class="empty">—</div>`; return; }
-    box.innerHTML = lines.map((en) => {
-      const dt = new Date(en.ts).toLocaleString(LANG === "ru" ? "ru-RU" : "en-GB");
-      const body = en.initial
-        ? `<div class="cl-src muted">${t("initial_load")}</div>`
-        : Object.entries(en.changes).map(([src, c]) => `
-            <div class="cl-src"><b>${src}</b>:
-              <span class="cnt add">+${c.added_count} ${t("added")}</span> ·
-              <span class="cnt rem">−${c.removed_count} ${t("removed")}</span></div>`)
-          .join("");
-      return `<div class="cl-entry"><div class="cl-date">${dt}</div>${body}</div>`;
-    }).join("");
-  } catch {
-    box.innerHTML = `<div class="empty">—</div>`;
-  }
+let CHANGELOG = [];
+const LOG = {
+  period: "7", source: "", action: "", query: "", group: "date",
+  page: 1, perPage: 5, previewKey: "", previewAction: "added",
+  drawerKey: "", drawerAction: "added", drawerSource: "", drawerQuery: "", drawerPage: 1, drawerPerPage: 15,
+};
+const logEls = {};
+["Search", "Source", "Period", "Action", "Group", "GroupNote", "Reset", "ResultCount", "Stats", "ActivityTitle", "Activity", "Preview", "Pager", "Csv", "Drawer", "DrawerTitle", "DrawerSub", "DrawerClose", "DrawerSearch", "DrawerSource", "DrawerAction", "DrawerCount", "DrawerCsv", "DrawerList", "DrawerPager"].forEach((id) => { logEls[id[0].toLowerCase() + id.slice(1)] = document.getElementById("log" + id); });
+logEls.box = document.getElementById("changelog");
+
+const logFmt = () => new Intl.NumberFormat(LANG === "ru" ? "ru-RU" : "en-GB");
+function logPlural(n, one, few, many) {
+  if (LANG === "en") return n === 1 ? one : many;
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return one;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+  return many;
 }
-document.getElementById("logCsv").addEventListener("click", () => {
-  if (!CHANGELOG.length) return;
-  const rows = [["timestamp", "source", "action", "id", "name"]];
-  for (const en of [...CHANGELOG].reverse()) { // от старых к новым
-    for (const [src, c] of Object.entries(en.changes || {})) {
-      for (const a of c.added || []) rows.push([en.ts, src, "added", a.id, a.name || ""]);
-      for (const r of c.removed || []) rows.push([en.ts, src, "removed", r.id, r.name || ""]);
+const logRecordWord = (n) => logPlural(n, LANG === "en" ? "entry" : "запись", LANG === "en" ? "entries" : "записи", LANG === "en" ? "entries" : "записей");
+const logUpdateWord = (n) => logPlural(n, LANG === "en" ? "update" : "обновление", LANG === "en" ? "updates" : "обновления", LANG === "en" ? "updates" : "обновлений");
+const logSourceWord = (n) => logPlural(n, LANG === "en" ? "source" : "источник", LANG === "en" ? "sources" : "источника", LANG === "en" ? "sources" : "источников");
+function logDateParts(ts) {
+  const d = new Date(ts), locale = LANG === "ru" ? "ru-RU" : "en-GB";
+  return {
+    date: d.toLocaleDateString(locale, { day: "2-digit", month: "2-digit", year: "numeric" }),
+    time: d.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
+  };
+}
+function logEntryRecords(en) {
+  const out = [];
+  for (const [source, change] of Object.entries(en.changes || {})) {
+    for (const r of change.added || []) out.push({ ts: en.ts, source, action: "added", id: r.id || "", name: r.name || "" });
+    for (const r of change.removed || []) out.push({ ts: en.ts, source, action: "removed", id: r.id || "", name: r.name || "" });
+  }
+  return out;
+}
+function logSourceChip(source) {
+  return `<span class="log-src log-src-${source.toLowerCase()}">${esc(source)}</span>`;
+}
+function logRows() {
+  if (!CHANGELOG.length) return [];
+  const latest = Math.max(...CHANGELOG.map((en) => Date.parse(en.ts)).filter(Number.isFinite));
+  const from = LOG.period === "all" ? -Infinity : latest - Number(LOG.period) * 86400000;
+  const query = LOG.query.trim().toLowerCase();
+  const dateRows = [];
+  for (const en of CHANGELOG) {
+    const stamp = Date.parse(en.ts);
+    if (!Number.isFinite(stamp) || stamp < from || stamp > latest + 1000) continue;
+    const records = logEntryRecords(en).filter((r) =>
+      (!LOG.source || r.source === LOG.source) &&
+      (!LOG.action || r.action === LOG.action) &&
+      (!query || `${r.name} ${r.id}`.toLowerCase().includes(query)));
+    if (!records.length) {
+      if (en.initial && !LOG.source && !LOG.action && !query) dateRows.push({ key: `date:${en.ts}`, ts: en.ts, timestamps: [en.ts], records: [], sources: [], added: 0, removed: 0, updates: 1, initial: true });
+      continue;
+    }
+    const sources = [...new Set(records.map((r) => r.source))].sort((a, b) => SOURCES_ORDER.indexOf(a) - SOURCES_ORDER.indexOf(b));
+    dateRows.push({
+      key: `date:${en.ts}`, ts: en.ts, timestamps: [en.ts], records, sources,
+      added: records.filter((r) => r.action === "added").length,
+      removed: records.filter((r) => r.action === "removed").length,
+      updates: 1, initial: false,
+    });
+  }
+  dateRows.sort((a, b) => Date.parse(b.ts) - Date.parse(a.ts));
+  if (LOG.group === "date") return dateRows;
+  const groups = new Map();
+  for (const row of dateRows) {
+    for (const source of row.sources) {
+      if (!groups.has(source)) groups.set(source, { key: `source:${source}`, ts: row.ts, records: [], sources: [source], added: 0, removed: 0, updates: 0, initial: false, _stamps: new Set() });
+      const g = groups.get(source), records = row.records.filter((r) => r.source === source);
+      g.records.push(...records); g._stamps.add(row.ts);
+      if (Date.parse(row.ts) > Date.parse(g.ts)) g.ts = row.ts;
     }
   }
+  return [...groups.values()].map((g) => ({
+    ...g, timestamps: [...g._stamps], updates: g._stamps.size,
+    added: g.records.filter((r) => r.action === "added").length,
+    removed: g.records.filter((r) => r.action === "removed").length,
+  })).sort((a, b) => b.records.length - a.records.length || a.sources[0].localeCompare(b.sources[0]));
+}
+function logStats(rows) {
+  const records = rows.flatMap((r) => r.records);
+  const stamps = new Set(rows.filter((r) => !r.initial).flatMap((r) => r.timestamps || []));
+  const sources = new Set(records.map((r) => r.source));
+  const added = records.filter((r) => r.action === "added").length;
+  const removed = records.length - added;
+  const periodKey = LOG.period === "all" ? "all" : LOG.period;
+  logEls.stats.innerHTML = `
+    <div class="log-stat"><div class="n">${logFmt().format(stamps.size)}</div><div class="l">${t(`log_updates_${periodKey}`)}</div></div>
+    <div class="log-stat add"><div class="n">${added ? "+" : ""}${logFmt().format(added)}</div><div class="l">${t("log_added_records")}</div></div>
+    <div class="log-stat rem"><div class="n">${removed ? "−" : ""}${logFmt().format(removed)}</div><div class="l">${t("log_removed_records")}</div></div>
+    <div class="log-stat"><div class="n">${logFmt().format(sources.size)}</div><div class="l">${t("log_active_sources")}</div></div>`;
+}
+function logRowHtml(row) {
+  const d = logDateParts(row.ts), selected = row.key === LOG.previewKey;
+  if (row.initial) return `<div class="log-row ${selected ? "selected" : ""}" data-key="${esc(row.key)}" tabindex="0"><div class="log-date"><b>${esc(d.date)}</b><span>${esc(d.time)}</span></div><div class="log-sources muted">${t("initial_load")}</div><div></div><div></div><span class="muted">—</span></div>`;
+  const total = row.records.length;
+  const sub = LOG.group === "source" ? `${row.updates} ${logUpdateWord(row.updates)}` : `${row.sources.length} ${logSourceWord(row.sources.length)}`;
+  return `<div class="log-row ${selected ? "selected" : ""}" data-key="${esc(row.key)}" tabindex="0" role="button">
+    <div class="log-date"><b>${esc(d.date)}</b><span>${esc(d.time)}</span></div>
+    <div class="log-sources">${row.sources.map(logSourceChip).join("")}</div>
+    <div class="log-num add">+${logFmt().format(row.added)}<small>${esc(sub)}</small></div>
+    <div class="log-num ${row.removed ? "rem" : "zero"}">${row.removed ? "−" : ""}${logFmt().format(row.removed)}<small>${row.removed ? esc(sub) : t("log_without_removals")}</small></div>
+    <button type="button" class="log-detail" data-key="${esc(row.key)}">${logFmt().format(total)} ${logRecordWord(total)} <span>›</span></button>
+  </div>`;
+}
+function logMain(rows) {
+  const pages = Math.max(1, Math.ceil(rows.length / LOG.perPage));
+  LOG.page = Math.min(Math.max(1, LOG.page), pages);
+  const start = (LOG.page - 1) * LOG.perPage, visible = rows.slice(start, start + LOG.perPage);
+  logEls.box.innerHTML = visible.length ? visible.map(logRowHtml).join("") : `<div class="log-empty">${t("log_no_data")}</div>`;
+  logEls.resultCount.textContent = `${logFmt().format(rows.length)} ${LOG.group === "source" ? logSourceWord(rows.length) : logUpdateWord(rows.length)}`;
+  if (!rows.length) { logEls.pager.innerHTML = ""; return; }
+  const nums = Array.from({ length: pages }, (_, i) => i + 1).map((p) => `<button type="button" data-page="${p}" class="${p === LOG.page ? "on" : ""}">${p}</button>`).join("");
+  logEls.pager.innerHTML = `<span>${t("log_showing")} ${start + 1}–${Math.min(start + LOG.perPage, rows.length)} ${t("log_of")} ${rows.length}</span><div><button type="button" data-page="${LOG.page - 1}" ${LOG.page === 1 ? "disabled" : ""}>‹</button>${nums}<button type="button" data-page="${LOG.page + 1}" ${LOG.page === pages ? "disabled" : ""}>›</button></div>`;
+}
+function logActivity(rows) {
+  const bySource = new Map();
+  for (const r of rows.flatMap((row) => row.records)) {
+    if (!bySource.has(r.source)) bySource.set(r.source, { added: 0, removed: 0 });
+    bySource.get(r.source)[r.action]++;
+  }
+  const items = [...bySource.entries()].map(([source, v]) => ({ source, ...v, total: v.added + v.removed })).sort((a, b) => b.total - a.total);
+  const max = Math.max(0, ...items.map((x) => x.total));
+  logEls.activityTitle.textContent = t(`log_activity_${LOG.period === "all" ? "all" : LOG.period}`);
+  logEls.activity.innerHTML = items.length ? `<div class="log-bars">${items.map((x) => `<div class="log-bar" title="${x.source}: +${x.added} / −${x.removed}"><b>${esc(x.source)}</b><div class="log-track"><i class="add" style="width:${max ? x.added / max * 100 : 0}%"></i><i class="rem" style="width:${max ? x.removed / max * 100 : 0}%"></i></div><span>${logFmt().format(x.total)}</span></div>`).join("")}</div>` : `<div class="log-side-empty">${t("log_no_data")}</div>`;
+}
+function logPreviewRecord(r) {
+  return `<div class="log-name"><b>${esc(r.name || r.id)}</b><span>${logSourceChip(r.source)} ${esc(r.id)}</span></div>`;
+}
+function logPreview(rows) {
+  const row = rows.find((r) => r.key === LOG.previewKey && !r.initial);
+  if (!row) { logEls.preview.innerHTML = `<h2>${t("log_quick")}</h2><div class="log-side-empty">${t("log_no_names")}</div>`; return; }
+  let records = row.records.filter((r) => r.action === LOG.previewAction);
+  if (!records.length) {
+    LOG.previewAction = LOG.previewAction === "added" ? "removed" : "added";
+    records = row.records.filter((r) => r.action === LOG.previewAction);
+  }
+  const added = row.records.filter((r) => r.action === "added").length;
+  const removed = row.records.length - added, d = logDateParts(row.ts);
+  const titleDate = LOG.group === "source" ? row.sources[0] : `${d.date} · ${d.time}`;
+  logEls.preview.innerHTML = `<div class="log-preview-title"><h2>${t("log_quick")}</h2><time>${esc(titleDate)}</time></div>
+    <div class="log-preview-switch"><button type="button" data-preview-action="added" class="${LOG.previewAction === "added" ? "on add" : ""}">${logFmt().format(added)} ${t("added")}</button><button type="button" data-preview-action="removed" class="${LOG.previewAction === "removed" ? "on rem" : ""}">${logFmt().format(removed)} ${t("removed")}</button></div>
+    <div class="log-names">${records.length ? records.slice(0, 3).map(logPreviewRecord).join("") : `<div class="log-side-empty">${t("log_no_names")}</div>`}</div>
+    ${records.length ? `<button type="button" class="log-show-all" id="logShowAll">${t("log_show_all")} ${logFmt().format(records.length)} →</button>` : ""}`;
+}
+function renderChangelogView() {
+  if (!CHANGELOG.length) { logEls.box.innerHTML = `<div class="log-empty">${t("log_no_data")}</div>`; return; }
+  logEls.period.value = LOG.period; logEls.action.value = LOG.action; logEls.source.value = LOG.source;
+  logEls.group.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.group === LOG.group));
+  logEls.groupNote.textContent = t(LOG.group === "source" ? "log_group_sources" : "log_group_dates");
+  logEls.reset.hidden = LOG.period === "7" && !LOG.source && !LOG.action && !LOG.query && LOG.group === "date";
+  const rows = logRows();
+  if (!rows.some((r) => r.key === LOG.previewKey && !r.initial)) LOG.previewKey = (rows.find((r) => !r.initial) || {}).key || "";
+  const preview = rows.find((r) => r.key === LOG.previewKey);
+  if (preview && !preview.records.some((r) => r.action === LOG.previewAction)) LOG.previewAction = preview.added ? "added" : "removed";
+  logStats(rows); logMain(rows); logActivity(rows); logPreview(rows);
+}
+function fillLogSources() {
+  logEls.source.innerHTML = `<option value="">${t("log_all_sources")}</option>` + SOURCES_ORDER.map((s) => `<option value="${s}">${s}</option>`).join("");
+  logEls.source.value = LOG.source;
+}
+async function renderChangelog() {
+  fillLogSources();
+  if (changelogLoaded) { renderChangelogView(); return; }
+  changelogLoaded = true;
+  logEls.box.innerHTML = `<div class="log-empty">…</div>`;
+  try {
+    const txt = await (await fetch("data/changelog.jsonl")).text();
+    CHANGELOG = txt.trim().split("\n").filter(Boolean).map(JSON.parse).reverse();
+    renderChangelogView();
+  } catch {
+    changelogLoaded = false;
+    logEls.box.innerHTML = `<div class="log-empty">${t("log_no_data")}</div>`;
+  }
+}
+function selectLogRow(key) {
+  const row = logRows().find((r) => r.key === key && !r.initial);
+  if (!row) return;
+  LOG.previewKey = key;
+  LOG.previewAction = row.added ? "added" : "removed";
+  renderChangelogView();
+}
+function downloadLogCsv(records, suffix = "changelog") {
+  if (!records.length) return;
+  const rows = [["timestamp", "source", "action", "id", "name"], ...[...records].sort((a, b) => a.ts.localeCompare(b.ts)).map((r) => [r.ts, r.source, r.action, r.id, r.name])];
   const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\r\n");
   const url = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" }));
-  const a = Object.assign(document.createElement("a"), { href: url, download: "sanctionswatch-changelog.csv" });
-  a.click();
-  URL.revokeObjectURL(url);
+  const a = Object.assign(document.createElement("a"), { href: url, download: `sanctionswatch-${suffix}.csv` });
+  a.click(); setTimeout(() => URL.revokeObjectURL(url), 0);
+}
+function drawerRow() { return logRows().find((r) => r.key === LOG.drawerKey); }
+function drawerRecords() {
+  const row = drawerRow(), q = LOG.drawerQuery.trim().toLowerCase();
+  if (!row) return [];
+  return row.records.filter((r) => (!LOG.drawerAction || r.action === LOG.drawerAction) && (!LOG.drawerSource || r.source === LOG.drawerSource) && (!q || `${r.name} ${r.id}`.toLowerCase().includes(q)));
+}
+function renderLogDrawer() {
+  const row = drawerRow();
+  if (!row) { if (logEls.drawer.open) logEls.drawer.close(); return; }
+  const d = logDateParts(row.ts);
+  logEls.drawerTitle.textContent = t(LOG.group === "source" ? "log_drawer_source" : "log_drawer_update");
+  logEls.drawerSub.textContent = LOG.group === "source" ? `${row.sources[0]} · ${row.updates} ${logUpdateWord(row.updates)}` : `${d.date} · ${d.time}`;
+  logEls.drawerSource.innerHTML = `<option value="">${t("log_all_sources")}</option>` + row.sources.map((s) => `<option value="${s}">${s}</option>`).join("");
+  logEls.drawerSource.value = LOG.drawerSource; logEls.drawerAction.value = LOG.drawerAction;
+  const records = drawerRecords(), pages = Math.max(1, Math.ceil(records.length / LOG.drawerPerPage));
+  LOG.drawerPage = Math.min(Math.max(1, LOG.drawerPage), pages);
+  const start = (LOG.drawerPage - 1) * LOG.drawerPerPage;
+  logEls.drawerCount.textContent = `${logFmt().format(records.length)} ${logRecordWord(records.length)}`;
+  logEls.drawerCsv.disabled = !records.length;
+  logEls.drawerList.innerHTML = records.length ? records.slice(start, start + LOG.drawerPerPage).map((r) => `<div class="log-drawer-item"><div><b>${esc(r.name || r.id)}</b><span>${esc(r.id)}</span></div><div class="log-drawer-item-meta">${logSourceChip(r.source)}<span class="log-action ${r.action}">${t(r.action)}</span><time>${esc(logDateParts(r.ts).date)}</time></div></div>`).join("") : `<div class="log-empty">${t("log_no_data")}</div>`;
+  logEls.drawerPager.innerHTML = records.length ? `<button type="button" data-dpage="${LOG.drawerPage - 1}" ${LOG.drawerPage === 1 ? "disabled" : ""}>‹</button><span>${LOG.drawerPage} / ${pages}</span><button type="button" data-dpage="${LOG.drawerPage + 1}" ${LOG.drawerPage === pages ? "disabled" : ""}>›</button>` : "";
+}
+function openLogDrawer() {
+  if (!LOG.previewKey) return;
+  LOG.drawerKey = LOG.previewKey; LOG.drawerAction = LOG.previewAction; LOG.drawerSource = ""; LOG.drawerQuery = ""; LOG.drawerPage = 1;
+  logEls.drawerSearch.value = "";
+  renderLogDrawer();
+  if (!logEls.drawer.open) logEls.drawer.showModal();
+  document.body.classList.add("log-drawer-open");
+}
+let logSearchTimer = 0;
+logEls.search.addEventListener("input", () => {
+  clearTimeout(logSearchTimer);
+  logSearchTimer = setTimeout(() => { LOG.query = logEls.search.value; LOG.page = 1; LOG.previewKey = ""; renderChangelogView(); }, 120);
 });
+[["period", "period"], ["source", "source"], ["action", "action"]].forEach(([el, key]) => logEls[el].addEventListener("change", () => { LOG[key] = logEls[el].value; LOG.page = 1; LOG.previewKey = ""; renderChangelogView(); }));
+logEls.group.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-group]"); if (!b) return;
+  LOG.group = b.dataset.group; LOG.page = 1; LOG.previewKey = ""; renderChangelogView();
+});
+logEls.reset.addEventListener("click", () => {
+  Object.assign(LOG, { period: "7", source: "", action: "", query: "", group: "date", page: 1, previewKey: "" });
+  logEls.search.value = ""; renderChangelogView();
+});
+logEls.box.addEventListener("click", (e) => { const el = e.target.closest("[data-key]"); if (el) selectLogRow(el.dataset.key); });
+logEls.box.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.dataset.key) { e.preventDefault(); selectLogRow(e.target.dataset.key); } });
+logEls.pager.addEventListener("click", (e) => { const b = e.target.closest("[data-page]"); if (!b || b.disabled) return; LOG.page = Number(b.dataset.page); renderChangelogView(); });
+logEls.preview.addEventListener("click", (e) => {
+  const action = e.target.closest("[data-preview-action]");
+  if (action) { LOG.previewAction = action.dataset.previewAction; renderChangelogView(); return; }
+  if (e.target.closest("#logShowAll")) openLogDrawer();
+});
+logEls.csv.addEventListener("click", () => downloadLogCsv(logRows().flatMap((r) => r.records)));
+logEls.drawerClose.addEventListener("click", () => logEls.drawer.close());
+logEls.drawer.addEventListener("close", () => document.body.classList.remove("log-drawer-open"));
+logEls.drawer.addEventListener("click", (e) => {
+  if (e.target !== logEls.drawer) return;
+  const r = logEls.drawer.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) logEls.drawer.close();
+});
+logEls.drawerSearch.addEventListener("input", () => { LOG.drawerQuery = logEls.drawerSearch.value; LOG.drawerPage = 1; renderLogDrawer(); });
+logEls.drawerSource.addEventListener("change", () => { LOG.drawerSource = logEls.drawerSource.value; LOG.drawerPage = 1; renderLogDrawer(); });
+logEls.drawerAction.addEventListener("change", () => { LOG.drawerAction = logEls.drawerAction.value; LOG.drawerPage = 1; renderLogDrawer(); });
+logEls.drawerPager.addEventListener("click", (e) => { const b = e.target.closest("[data-dpage]"); if (!b || b.disabled) return; LOG.drawerPage = Number(b.dataset.dpage); renderLogDrawer(); });
+logEls.drawerCsv.addEventListener("click", () => downloadLogCsv(drawerRecords(), "changelog-selection"));
 
 /* ---------- sources view ---------- */
 async function renderSources() {

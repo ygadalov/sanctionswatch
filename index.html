@@ -216,12 +216,76 @@
 
   <!-- CHANGELOG -->
   <section id="view-changelog" class="view">
-    <div class="panel">
-      <h2 class="panel-title" data-i18n="log_title"></h2>
-      <p class="muted" data-i18n="log_hint"></p>
-      <p><button id="logCsv" class="btn" type="button" data-i18n="log_csv"></button></p>
-      <div id="changelog"></div>
+    <div class="log-titlebar">
+      <div>
+        <div class="log-eyebrow" data-i18n="log_eyebrow"></div>
+        <h1 data-i18n="log_title"></h1>
+        <p class="muted" data-i18n="log_hint"></p>
+      </div>
+      <button id="logCsv" class="btn log-export" type="button"><span data-i18n="log_csv"></span></button>
     </div>
+    <div class="log-stats" id="logStats"></div>
+    <div class="log-workspace">
+      <section class="panel log-panel">
+        <div class="log-filters">
+          <div class="log-search"><input id="logSearch" type="search" data-i18n-ph="log_search" autocomplete="off"></div>
+          <select id="logSource" aria-label="Source"></select>
+          <select id="logPeriod">
+            <option value="7" data-i18n="log_period_7"></option>
+            <option value="30" data-i18n="log_period_30"></option>
+            <option value="all" data-i18n="log_period_all"></option>
+          </select>
+          <select id="logAction">
+            <option value="" data-i18n="log_all_actions"></option>
+            <option value="added" data-i18n="log_added_only"></option>
+            <option value="removed" data-i18n="log_removed_only"></option>
+          </select>
+        </div>
+        <div class="log-subfilters">
+          <div class="log-group" id="logGroup">
+            <button type="button" data-group="date" data-i18n="log_by_dates"></button>
+            <button type="button" data-group="source" data-i18n="log_by_sources"></button>
+          </div>
+          <span id="logGroupNote" class="muted"></span>
+          <button type="button" class="log-reset" id="logReset" data-i18n="log_reset" hidden></button>
+          <span class="log-result-count" id="logResultCount"></span>
+        </div>
+        <div class="log-head">
+          <span data-i18n="log_date_time"></span><span data-i18n="log_sources"></span>
+          <span data-i18n="log_added"></span><span data-i18n="log_removed"></span><span></span>
+        </div>
+        <div id="changelog"></div>
+        <div class="log-pager" id="logPager"></div>
+      </section>
+      <aside class="panel log-side">
+        <section class="log-activity-sec">
+          <h2 id="logActivityTitle"></h2>
+          <p class="muted" data-i18n="log_activity_hint"></p>
+          <div id="logActivity"></div>
+          <div class="log-legend"><span><i class="add"></i><span data-i18n="added"></span></span><span><i class="rem"></i><span data-i18n="removed"></span></span></div>
+        </section>
+        <section id="logPreview"></section>
+        <div class="log-note" data-i18n="log_note"></div>
+      </aside>
+    </div>
+    <dialog class="log-drawer" id="logDrawer" aria-labelledby="logDrawerTitle">
+      <div class="log-drawer-head">
+        <div><h2 id="logDrawerTitle"></h2><p id="logDrawerSub" class="muted"></p></div>
+        <button type="button" id="logDrawerClose" class="log-drawer-close" aria-label="×">×</button>
+      </div>
+      <div class="log-drawer-filters">
+        <input id="logDrawerSearch" type="search" data-i18n-ph="log_drawer_search" autocomplete="off">
+        <select id="logDrawerSource"></select>
+        <select id="logDrawerAction">
+          <option value="" data-i18n="log_all_actions"></option>
+          <option value="added" data-i18n="log_added_only"></option>
+          <option value="removed" data-i18n="log_removed_only"></option>
+        </select>
+      </div>
+      <div class="log-drawer-meta"><span id="logDrawerCount"></span><button type="button" class="btn" id="logDrawerCsv" data-i18n="log_csv"></button></div>
+      <div id="logDrawerList" class="log-drawer-list"></div>
+      <div id="logDrawerPager" class="log-drawer-pager"></div>
+    </dialog>
   </section>
 
   <!-- SOURCES -->
