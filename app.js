@@ -1185,7 +1185,7 @@ function renderResults() {
       ? `<span class="idb"><span class="${f.imo ? "y" : ""}">IMO</span><span class="${f.tax ? "y" : ""}">${L[2]}</span></span>`
       : `<span class="idb"><span class="${f.dob ? "y" : ""}">${L[0]}</span><span class="${f.doc ? "y" : ""}">${L[1]}</span><span class="${f.tax ? "y" : ""}">${L[2]}</span></span>`;
     return `<div class="r-row ${i === selected ? "sel" : ""}" data-i="${i}" role="option" tabindex="-1">
-      <span class="badge">${e.source}</span>
+      <span class="badge a-src a-src-${e.source.toLowerCase()}">${e.source}</span>
       <span><div class="nm">${esc(e.name)}</div>
       <div class="sub">${esc(sub)}</div></span>
       <span class="xmeta">${(e.measures || []).includes("non_sdn") ? `<span class="xlists nonsdn">non-SDN</span>` : ""}<span class="xlists${xl >= 3 ? " hot" : ""}"><b>${xl}</b> ${pluralLists(xl)}</span>${idb}</span>
@@ -1246,7 +1246,7 @@ function renderDetail() {
       `<span class="mchip ${m === "blocking" ? "block" : "nonsdn"}">${t("m_" + m).replace(/^· /, "")}</span>`).join("")}</div></div>
     <div class="d-sec"><h4>${t("d_type")}</h4><div class="val">${t("t_" + e.type) || e.type}</div></div>
     <div class="d-sec"><h4>${t("d_source")} (${srcKeys.length})</h4><div class="srclist">${srcKeys.map((k) =>
-      `<div class="srcrow${k === e.source ? " cur" : ""}"><span class="srcn">${esc(srcShort(k))}</span><span class="srcc"> · ${esc(srcCountry(k))}</span><span class="srcf">${esc(srcFull(k))}</span></div>`).join("")}</div></div>
+      `<div class="srcrow${k === e.source ? " cur" : ""}"><span class="srcn"><span class="a-src a-src-${k.toLowerCase()}">${k}</span> ${esc(srcShort(k))}</span><span class="srcc"> · ${esc(srcCountry(k))}</span><span class="srcf">${esc(srcFull(k))}</span></div>`).join("")}</div></div>
     ${e.dob ? `<div class="d-sec"><h4>${t("d_dob")}</h4><div class="mono">${esc(e.dob)}</div></div>` : ""}
     ${e.listed_on ? `<div class="d-sec"><h4>${e.listed_on_kind === "os" ? t("d_listed_os") : t("d_listed")}</h4><div class="mono">${esc(fmtDate(e.listed_on))}</div></div>` : ""}
     ${(e.countries || []).length ? `<div class="d-sec"><h4>${t("d_countries")}</h4><div>${e.countries.map((c) => `<span class="tag ct">${esc(c)}</span>`).join("")}</div></div>` : ""}
@@ -1631,7 +1631,7 @@ function aRenderDetails(v) {
   const head = columns.map(([key, label]) => {
     const on = A.detailSort === key, arrow = on ? (A.detailDir === "asc" ? "↑" : "↓") : "";
     return `<th${on ? ` aria-sort="${A.detailDir === "asc" ? "ascending" : "descending"}"` : ""}><button type="button" class="a-th-sort${on ? " on" : ""}" data-sort="${key}">${esc(t(label))}<span>${arrow}</span></button></th>`;
-  }).join("") + "<th></th>";
+  }).join("") + `<th>${esc(t("nav_screen"))}</th>`;
   a$("aTable").innerHTML = `<thead><tr>${head}</tr></thead><tbody>${pageRows.length ? pageRows.map((r) => `<tr><td class="a-name">${esc(r.name)}</td><td>${t("t_" + r.type)}</td><td class="a-id" title="${esc(aIdentifier(r.e))}">${esc(aIdentifier(r.e))}</td><td><span class="a-row-src">${aBadges(r.g.sources)}</span></td><td class="a-measure" title="${esc(aMeasureText(r.e))}"><span class="a-row-measures">${bMeasureBadges(aMeasures(r.e))}</span></td><td class="a-date">${r.date ? r.date.split("-").reverse().join(".") : "—"}</td><td><button class="a-open" type="button" data-id="${esc(r.record.id)}">${t("a_open")} →</button></td></tr>`).join("") : `<tr><td colspan="7" class="empty">${t("a_no_data")}</td></tr>`}</tbody>`;
   bInitColResize(a$("aTable"));
   a$("aTable").querySelectorAll(".a-th-sort").forEach((b) => b.addEventListener("click", () => {
