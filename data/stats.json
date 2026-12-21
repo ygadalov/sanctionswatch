@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-21T06:06:18+00:00",
- "total": 57154,
- "unique_subjects": 44600,
+ "generated_at": "2026-12-21T12:09:53+00:00",
+ "total": 57139,
+ "unique_subjects": 44591,
  "by_source": {
   "US": 20121,
   "CH": 8426,
-  "EU": 7898,
+  "EU": 7883,
   "UK": 6479,
   "CA": 5741,
   "AU": 3914,
@@ -14,14 +14,14 @@
   "EUMARE": 734
  },
  "by_type": {
-  "person": 30419,
-  "entity": 21580,
+  "person": 30414,
+  "entity": 21570,
   "vessel": 4786,
   "aircraft": 343,
   "crypto": 26
  },
  "by_country": {
-  "RU": 22485,
+  "RU": 22470,
   "ZZ": 10816,
   "IR": 3647,
   "UA": 1750,
@@ -83,7 +83,7 @@
   "GT": 84
  },
  "by_program": {
-  "Россия / Украина": 29508,
+  "Россия / Украина": 29493,
   "Иран": 6777,
   "Терроризм": 6094,
   "Наркотрафик": 2637,
@@ -110,7 +110,7 @@
   "Китай / Синьцзян / Гонконг": 81
  },
  "by_measure": {
-  "blocking": 55934,
+  "blocking": 55919,
   "secondary": 12440,
   "port_ban": 734,
   "non_sdn": 486,
@@ -145,9 +145,9 @@
   "2021": 179,
   "2022": 3717,
   "2023": 12431,
-  "2024": 6918,
+  "2024": 6919,
   "2025": 6142,
-  "2026": 6909
+  "2026": 6893
  },
  "by_year_official": {
   "2000": 2,
@@ -181,9 +181,9 @@
  "by_year_os": {
   "2022": 2219,
   "2023": 11803,
-  "2024": 6370,
+  "2024": 6371,
   "2025": 4602,
-  "2026": 5949
+  "2026": 5933
  },
  "by_year_note": "official: UK/UN designation dates; os: OpenSanctions first_seen proxy (tracking started 2022-2024, so pre-2022 os years mean 'not earlier than')",
  "sources": {

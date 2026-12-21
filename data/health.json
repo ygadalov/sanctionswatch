@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T06:06:18+00:00",
+ "generated_at": "2026-12-21T12:09:53+00:00",
  "guard": "",
  "sources": {
   "US": {
@@ -33,7 +33,7 @@
    "name": "EU Consolidated FSF (ЕС)",
    "url": "https://data.opensanctions.org/datasets/latest/eu_fsf/targets.simple.csv",
    "status": "ok",
-   "records": 7898,
+   "records": 7883,
    "error": "",
    "note": "",
    "cached": false
