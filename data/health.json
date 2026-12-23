@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T06:57:31+00:00",
+ "generated_at": "2026-12-23T06:26:11+00:00",
  "guard": "",
  "sources": {
   "US": {
@@ -15,7 +15,7 @@
    "name": "UK Sanctions List (Великобритания)",
    "url": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml",
    "status": "ok",
-   "records": 6479,
+   "records": 6478,
    "error": "",
    "note": "",
    "cached": false
@@ -42,7 +42,7 @@
    "name": "EU Designated Vessels, ст. 3s Регл. 833/2014 (ЕС, теневой флот)",
    "url": "https://data.opensanctions.org/datasets/latest/eu_journal_sanctions/targets.simple.csv",
    "status": "ok",
-   "records": 734,
+   "records": 735,
    "error": "",
    "note": "",
    "cached": false
@@ -78,7 +78,7 @@
    "name": "SECO Sanctions (Швейцария)",
    "url": "https://data.opensanctions.org/datasets/latest/ch_seco_sanctions/targets.simple.csv",
    "status": "ok",
-   "records": 8566,
+   "records": 8548,
    "error": "",
    "note": "",
    "cached": false
