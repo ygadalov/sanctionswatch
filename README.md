@@ -2,7 +2,7 @@
 
 **SanctionsWatch** — статический агрегатор международных санкционных списков. Проект объединяет девять источников в единый клиентский реестр и работает без собственного backend.
 
-[Открыть приложение](https://ygadalov.github.io/sanctionswatch/) · [Roadmap](ROADMAP.md)
+[Открыть приложение](https://ygadalov.github.io/sanctionswatch/sanctionswatch.html) · [Roadmap](ROADMAP.md)
 
 Текущий статус: публичный MVP. Предложения и возможные приоритеты развития собраны в [ROADMAP.md](ROADMAP.md); их наличие там не означает согласование реализации.
 
@@ -26,7 +26,11 @@
 ## Структура
 
 ```text
-index.html / styles.css / app.js    — статичное приложение без сборки
+index.html                         — сайт-визитка и redirect старых hash-ссылок
+sanctionswatch.html                — статичное приложение без сборки
+landing.css / landing.js           — оформление и логика визитки
+assets/                            — локальные шрифты и скриншот для визитки
+app.js / styles.css                — логика и оформление приложения
 fonts.css / fonts/ / favicon.svg    — локальный Inter и иконка
 data/stats.json                     — агрегированная статистика
 data/entities/all.json              — полный срез записей, загружается клиентом
@@ -56,7 +60,7 @@ SheetJS для работы с XLSX загружается с jsDelivr; Inter п
 
 Workflow `Update sanctions data` запускается в 00:30 UTC, с резервными слотами 02:30 и 04:30 UTC. Защита не даёт повторно обновлять данные в тот же UTC-день. Также доступен ручной запуск через `workflow_dispatch`.
 
-Workflow коммитит изменённые данные и обновляет cache-метки `?v=` в `index.html`. Эти метки не следует перезаписывать вручную из старой локальной копии.
+Workflow коммитит изменённые данные и обновляет cache-метки `?v=` в `sanctionswatch.html`. Эти метки не следует перезаписывать вручную из старой локальной копии. Корневая `index.html` остаётся визиткой; её старые hash-ссылки вида `/#/analytics` автоматически перенаправляются в `sanctionswatch.html#/analytics`.
 
 Локальный запуск пайплайна:
 

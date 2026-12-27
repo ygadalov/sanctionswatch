@@ -44,7 +44,7 @@ jobs:
         run: |
           git config user.name "sanctions-bot"
           git config user.email "actions@github.com"
-          git add data/stats.json data/health.json data/entities data/changelog.jsonl data/snapshot_ids.json data/countries.geo.json index.html
+          git add data/stats.json data/health.json data/entities data/changelog.jsonl data/snapshot_ids.json data/countries.geo.json sanctionswatch.html
           if git diff --cached --quiet; then
             echo "no changes"
           else

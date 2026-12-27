@@ -1,322 +1,268 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="light">
+<html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SanctionsWatch — агрегатор санкционных списков</title>
+<meta name="description" content="SanctionsWatch — поиск, пакетная проверка и аналитика международных санкционных списков в одном приложении.">
+<meta name="theme-color" content="#121f4b">
+<title>SanctionsWatch — международные санкционные списки</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="preload" href="fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css?v=202612270621">
-<link rel="stylesheet" href="styles.css?v=202612270621">
+<link rel="preload" href="assets/fonts/noto-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/noto-serif-display-medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="landing.css">
+<script>
+if (location.hash.indexOf("#/") === 0) {
+  location.replace("sanctionswatch.html" + location.hash);
+}
+</script>
+<script src="landing.js" defer></script>
 </head>
 <body>
-<header class="top">
-  <div class="top-inner">
-    <div class="row1">
-      <a class="brand" href="#/dashboard">
-        <svg width="22" height="22" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
-          <circle cx="24" cy="24" r="19"/>
-          <path d="M24 5v38"/>
-          <ellipse cx="24" cy="24" rx="10" ry="19"/>
-          <path d="M9 13.5Q24 9.5 39 13.5"/>
-          <path d="M9 34.5Q24 38.5 39 34.5"/>
-          <path d="M5.5 24C11.5 19 17.5 17 24 17s12.5 2 18.5 7C36 29 30.5 31 24 31s-12.5-2-18.5-7Z" fill="#0F172A"/>
-          <circle cx="24" cy="24" r="4.6" fill="currentColor" stroke="none"/>
-        </svg>
-        <span class="brand-name">Sanctions<b>Watch</b></span>
-      </a>
-      <span class="sp"></span>
-      <div class="top-right">
-        <span class="updated" id="updated" title=""></span>
-        <button class="hbtn" id="themeToggle" type="button" aria-label="Toggle theme"></button>
-        <button class="hbtn" id="langToggle" type="button" aria-label="Switch language">EN</button>
-      </div>
-    </div>
-    <div class="navwrap" id="navwrap">
-      <nav class="nav" id="nav">
-        <a href="#/dashboard" data-route="dashboard" data-i18n="nav_dash"></a>
-        <a href="#/analytics" data-route="analytics" data-i18n="nav_analytics"></a>
-        <a href="#/screening" data-route="screening" data-i18n="nav_screen"></a>
-        <a href="#/batch" data-route="batch" data-i18n="nav_batch"></a>
-        <a href="#/changelog" data-route="changelog" data-i18n="nav_log"></a>
-        <a href="#/sources" data-route="sources" data-i18n="nav_sources"></a>
-      </nav>
+<a class="skip-link" href="#main" data-i18n="skip">Перейти к содержанию</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./" aria-label="SanctionsWatch">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+        <circle cx="24" cy="24" r="19"/>
+        <path d="M24 5v38"/>
+        <ellipse cx="24" cy="24" rx="10" ry="19"/>
+        <path d="M9 13.5Q24 9.5 39 13.5M9 34.5Q24 38.5 39 34.5"/>
+        <path d="M5.5 24C11.5 19 17.5 17 24 17s12.5 2 18.5 7C36 29 30.5 31 24 31s-12.5-2-18.5-7Z" fill="currentColor" stroke="none"/>
+        <circle cx="24" cy="24" r="4.6" fill="#121f4b" stroke="none"/>
+      </svg>
+      <span>Sanctions<strong>Watch</strong></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#capabilities" data-i18n="nav_capabilities">Возможности</a>
+      <a href="#sources" data-i18n="nav_sources">Источники</a>
+      <a href="#method" data-i18n="nav_method">Методология</a>
+    </nav>
+    <div class="header-actions">
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch to English">EN</button>
+      <a class="header-cta" href="sanctionswatch.html#/dashboard" data-i18n="nav_open">Открыть приложение</a>
     </div>
   </div>
 </header>
 
-<main id="app">
-  <!-- DASHBOARD -->
-  <section id="view-dashboard" class="view">
-    <div class="chips" id="chips"></div>
-    <div class="statrow" id="statrow"></div>
-    <div class="panel" style="margin-top:24px">
-      <h2 class="panel-title"><span data-i18n="map_title"></span><button class="info-i adv-info" type="button" data-tip="map_hint" aria-label="i"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="12" y1="10.5" x2="12" y2="16.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.2" r="1.3" fill="currentColor"/></svg></button></h2>
-      <div class="mapwrap">
-        <svg id="worldmap" viewBox="0 0 1000 470" role="img"></svg>
-        <div id="mapTip"></div>
-      </div>
-      <div class="maplegend"><span>0</span><span class="grad"></span><span id="mapMax"></span></div>
-    </div>
-    <div class="pair-grid">
-      <div class="panel">
-        <h2 class="panel-title" data-i18n="by_type"></h2>
-        <div id="typeChart" class="bars"></div>
-      </div>
-      <div class="panel">
-        <h2 class="panel-title"><span data-i18n="measure_title"></span><button class="info-i adv-info" type="button" data-tip="measure_hint" aria-label="i"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="12" y1="10.5" x2="12" y2="16.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.2" r="1.3" fill="currentColor"/></svg></button></h2>
-        <div id="measureChart" class="bars"></div>
-      </div>
-    </div>
-    <div class="pair-grid">
-      <div class="panel">
-        <h2 class="panel-title" data-i18n="by_country"></h2>
-        <div id="countryChart" class="bars"></div>
-      </div>
-      <div class="panel">
-        <h2 class="panel-title" data-i18n="by_program"></h2>
-        <div id="programChart" class="bars"></div>
-      </div>
-    </div>
-    <div class="panel" style="margin-top:24px">
-      <h2 class="panel-title"><span data-i18n="years_title"></span><button class="info-i adv-info" type="button" data-tip="years_hint" aria-label="i"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="12" y1="10.5" x2="12" y2="16.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.2" r="1.3" fill="currentColor"/></svg></button></h2>
-      <div id="yearChart"></div>
-    </div>
-  </section>
-
-  <!-- ANALYTICS -->
-  <section id="view-analytics" class="view">
-    <div class="a-titlebar">
-      <div><div class="a-eyebrow" data-i18n="a_eyebrow"></div><div class="a-title-line"><h1 data-i18n="a_title"></h1><button class="info-i adv-info" type="button" data-tip="a_method" data-place="below" aria-label="i"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="12" y1="10.5" x2="12" y2="16.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.2" r="1.3" fill="currentColor"/></svg></button></div><p class="muted" data-i18n="a_subtitle"></p></div>
-      <div class="a-mode" id="aMode" role="group" aria-label="Mode">
-        <button type="button" data-mode="records" data-i18n="a_records"></button>
-        <button type="button" data-mode="objects" class="on" data-i18n="a_objects"></button>
-      </div>
-    </div>
-    <div class="a-status muted small" id="aStatus"></div>
-    <div class="a-stats" id="aStats"></div>
-    <div class="chips a-chips" id="aChips" aria-live="polite"></div>
-    <div class="a-filterbar">
-      <label><span data-i18n="f_type"></span><select id="aType"></select></label>
-      <label><span data-i18n="f_source"></span><select id="aSource"></select></label>
-      <label><span data-i18n="f_measure"></span><select id="aMeasure"></select></label>
-      <label><span data-i18n="f_country"></span><select id="aCountry"></select></label>
-      <label class="a-date-label"><span><span data-i18n="a_date"></span><button class="info-i adv-info" type="button" data-tip="a_date_hint" data-place="below" aria-label="i"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="12" y1="10.5" x2="12" y2="16.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.2" r="1.3" fill="currentColor"/></svg></button></span><select id="aDate"></select></label>
-      <label><span data-i18n="a_min_lists"></span><select id="aMin"></select></label>
-      <label><span data-i18n="a_exclude"></span><select id="aExclude"></select></label>
-      <span class="a-filter-sp"></span>
-      <button class="btn" type="button" id="aExport" data-i18n="a_export"></button>
-    </div>
-    <div class="a-custom-dates" id="aCustomDates" hidden>
-      <label><span data-i18n="a_from"></span><input type="date" id="aDateFrom"></label>
-      <label><span data-i18n="a_to"></span><input type="date" id="aDateTo"></label>
-    </div>
-    <div class="a-grid">
-      <section class="panel a-panel">
-        <div class="a-panel-head"><h2 class="panel-title" data-i18n="a_combinations"></h2><div class="a-sort"><select id="aSortBy" aria-label="Sort"></select><button class="info-i adv-info" type="button" data-tip="a_sort_hint" data-place="below" aria-label="i"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="12" y1="10.5" x2="12" y2="16.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.2" r="1.3" fill="currentColor"/></svg></button></div><span class="a-panel-note" data-i18n="a_combo_hint"></span></div>
-        <div class="a-combo-head"><button type="button" id="aSourceDir"></button><button type="button" id="aSortDir"></button><span data-i18n="a_share"></span></div>
-        <div class="a-combos" id="aCombos"></div>
-      </section>
-      <section class="panel a-panel a-pair-panel">
-        <div class="a-panel-head"><h2 class="panel-title" data-i18n="a_pairs"></h2><button class="btn a-matrix-toggle" type="button" id="aMatrixMode"></button></div>
-        <div class="a-panel-sub"><span data-i18n="a_pairs_hint"></span><button class="info-i adv-info" type="button" data-tip="a_matrix_click" data-place="below" aria-label="i"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="12" y1="10.5" x2="12" y2="16.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.2" r="1.3" fill="currentColor"/></svg></button></div>
-        <div class="a-matrix" id="aMatrix"></div>
-        <div class="a-legend"><span data-i18n="a_less"></span><span class="a-gradient"></span><span data-i18n="a_more"></span></div>
-      </section>
-    </div>
-    <section class="panel a-panel a-details">
-      <div class="a-detail-head"><div><h2 class="panel-title" id="aDetailTitle" data-i18n="a_all_objects"></h2><div class="muted small" id="aDetailMeta"></div></div><button class="btn" type="button" id="aClearSelection" data-i18n="a_clear_selection" hidden></button></div>
-      <div class="tblwrap"><table class="tbl a-table" id="aTable"></table></div>
-      <div class="a-pager" id="aPager"></div>
-    </section>
-  </section>
-
-  <!-- SCREENING -->
-  <section id="view-screening" class="view">
-    <div class="screen-bar">
-      <div class="search-wrap">
-        <div class="qbox">
-          <input id="q" type="text" autocomplete="off" spellcheck="false" data-i18n-ph="q_ph">
-          <button type="button" id="advToggle" class="qbtn qbtn-tune" aria-expanded="false" data-i18n-title="refine">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6.5 7.5V19l-3 1.5v-6L4 5z"/></svg>
-            <span class="adv-n" id="advN" hidden></span>
-          </button>
-          <button type="button" id="qClear" class="qbtn qbtn-x" hidden aria-label="×">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-          </button>
+<main id="main">
+  <section class="hero">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="container hero-layout">
+      <div class="hero-copy">
+        <div class="status-line">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-i18n="hero_status">Открытый доступ · 9 источников</span>
         </div>
-        <div class="search-meta" id="searchMeta"></div>
-      </div>
-      <div class="filters">
-        <select id="fSource"><option value="" data-i18n="all_sources"></option></select>
-        <select id="fType"><option value="" data-i18n="all_types"></option></select>
-      </div>
-    </div>
-    <div class="adv-panel" id="advPanel" hidden>
-      <div class="adv-grid">
-        <label class="adv-f"><span class="adv-lab"><span data-i18n="adv_country"></span><button class="info-i adv-info" type="button" data-tip="adv_tip_country" aria-label="i"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="12" y1="10.5" x2="12" y2="16.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.2" r="1.3" fill="currentColor"/></svg></button></span>
-          <select id="advCountry"><option value="" data-i18n="adv_any"></option></select></label>
-        <label class="adv-f"><span class="adv-lab"><span data-i18n="adv_dob"></span><button class="info-i adv-info" type="button" data-tip="adv_tip_dob" aria-label="i"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="12" y1="10.5" x2="12" y2="16.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.2" r="1.3" fill="currentColor"/></svg></button></span>
-          <input id="advDob" type="text" inputmode="numeric" maxlength="10" autocomplete="off" data-i18n-ph="adv_dob_ph" placeholder="ДД.ММ.ГГГГ"></label>
-        <label class="adv-f"><span class="adv-lab"><span data-i18n="adv_doc"></span><button class="info-i adv-info" type="button" data-tip="adv_tip_doc" aria-label="i"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="12" y1="10.5" x2="12" y2="16.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.2" r="1.3" fill="currentColor"/></svg></button></span>
-          <input id="advDoc" type="text" autocomplete="off"></label>
-        <label class="adv-f"><span class="adv-lab"><span data-i18n="adv_imo"></span><button class="info-i adv-info" type="button" data-tip="adv_tip_imo" aria-label="i"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="12" y1="10.5" x2="12" y2="16.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.2" r="1.3" fill="currentColor"/></svg></button></span>
-          <input id="advImo" type="text" autocomplete="off" maxlength="10"></label>
-        <button type="button" class="adv-reset" id="advReset" data-i18n="adv_reset"></button>
-      </div>
-    </div>
-    <div class="screen-grid">
-      <div class="screen-col">
-        <div class="r-filter" id="rFilter" hidden></div>
-        <div class="results" id="results" tabindex="0"></div>
-      </div>
-      <aside class="detail" id="detail"></aside>
-    </div>
-  </section>
-
-  <!-- BATCH -->
-  <section id="view-batch" class="view">
-    <div class="panel" id="bUploadPanel">
-      <h2 class="panel-title" data-i18n="b_title"></h2>
-      <p class="muted" data-i18n="b_hint"></p>
-      <div class="b-drop" id="bDrop" tabindex="0" role="button">
-        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
-        <div class="b-drop-t" data-i18n="b_drop"></div>
-        <div class="muted small" data-i18n="b_drop_sub"></div>
-        <input type="file" id="bFile" accept=".xlsx,.xls,.csv" hidden>
-      </div>
-      <p class="b-tpl"><button type="button" class="btn" id="bTpl" data-i18n="b_tpl"></button></p>
-      <p class="muted small" data-i18n="b_privacy"></p>
-    </div>
-
-    <div class="panel" id="bMapPanel" hidden>
-      <h2 class="panel-title" data-i18n="b_map_title"></h2>
-      <p class="muted" id="bFileInfo"></p>
-      <div class="b-map" id="bMap"></div>
-      <div class="tblwrap b-preview"><table class="tbl" id="bPreview"></table></div>
-      <p class="b-actions">
-        <button type="button" class="btn btn-primary" id="bRun" data-i18n="b_run"></button>
-        <button type="button" class="btn" id="bBack" data-i18n="b_back"></button>
-      </p>
-    </div>
-
-    <div class="panel" id="bResPanel" hidden>
-      <h2 class="panel-title" data-i18n="b_res_title"></h2>
-      <div class="b-sum" id="bSum"></div>
-      <p class="b-actions">
-        <button type="button" class="btn btn-primary" id="bExport" data-i18n="b_export"></button>
-        <button type="button" class="btn" id="bExportCsv" data-i18n="b_export_csv"></button>
-        <button type="button" class="btn danger-outline" id="bAgain" data-i18n="b_again"></button>
-      </p>
-      <div class="b-resfilter" id="bResFilter"></div>
-      <div class="tblwrap"><table class="tbl b-restbl" id="bResTable"></table></div>
-    </div>
-  </section>
-
-  <!-- CHANGELOG -->
-  <section id="view-changelog" class="view">
-    <div class="log-titlebar">
-      <div>
-        <div class="log-eyebrow" data-i18n="log_eyebrow"></div>
-        <h1 data-i18n="log_title"></h1>
-        <p class="muted" data-i18n="log_hint"></p>
-      </div>
-      <button id="logCsv" class="btn log-export" type="button"><span data-i18n="log_csv"></span></button>
-    </div>
-    <div class="log-stats" id="logStats"></div>
-    <div class="log-workspace">
-      <section class="panel log-panel">
-        <div class="log-filters">
-          <div class="log-search"><input id="logSearch" type="search" data-i18n-ph="log_search" autocomplete="off"></div>
-          <select id="logSource" aria-label="Source"></select>
-          <select id="logPeriod">
-            <option value="7" data-i18n="log_period_7"></option>
-            <option value="30" data-i18n="log_period_30"></option>
-            <option value="all" data-i18n="log_period_all"></option>
-          </select>
-          <select id="logAction">
-            <option value="" data-i18n="log_all_actions"></option>
-            <option value="added" data-i18n="log_added_only"></option>
-            <option value="removed" data-i18n="log_removed_only"></option>
-          </select>
+        <h1>
+          <span data-i18n="hero_title_a">Международные санкции.</span>
+          <span class="display-serif" data-i18n="hero_title_b">Одна рабочая картина.</span>
+        </h1>
+        <p class="hero-lead" data-i18n="hero_lead">Поиск по субъектам, пакетная проверка реестров и аналитика пересечений международных санкционных списков — без ручного сбора данных.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="sanctionswatch.html#/dashboard">
+            <span data-i18n="hero_cta">Открыть SanctionsWatch</span><span aria-hidden="true">→</span>
+          </a>
+          <a class="text-link text-link-light" href="#capabilities" data-i18n="hero_secondary">Посмотреть возможности</a>
         </div>
-        <div class="log-subfilters">
-          <div class="log-group" id="logGroup">
-            <button type="button" data-group="date" data-i18n="log_by_dates"></button>
-            <button type="button" data-group="source" data-i18n="log_by_sources"></button>
+        <p class="hero-note" data-i18n="hero_note">Без регистрации · Русский и English · Доступ к первоисточникам</p>
+      </div>
+
+      <figure class="product-figure">
+        <div class="product-window">
+          <div class="window-bar">
+            <span class="window-name">SanctionsWatch</span>
+            <span class="window-route" data-i18n="window_route">Обзор / география санкций</span>
+            <span class="window-live"><span aria-hidden="true"></span>DATA SNAPSHOT</span>
           </div>
-          <span id="logGroupNote" class="muted"></span>
-          <button type="button" class="log-reset" id="logReset" data-i18n="log_reset" hidden></button>
-          <span class="log-result-count" id="logResultCount"></span>
+          <img src="assets/app-dashboard.png" width="1440" height="1000" alt="Интерфейс SanctionsWatch: статистика источников и карта географии санкций" data-i18n-alt="product_alt">
         </div>
-        <div class="log-head">
-          <span data-i18n="log_date_time"></span><span data-i18n="log_sources"></span>
-          <span data-i18n="log_added"></span><span data-i18n="log_removed"></span><span></span>
+        <figcaption data-i18n="product_caption">Рабочий интерфейс приложения, а не демонстрационный экран.</figcaption>
+      </figure>
+    </div>
+
+    <div class="container metrics" aria-label="SanctionsWatch statistics">
+      <div class="metric">
+        <strong id="metricTotal">57 261</strong>
+        <span data-i18n="metric_total">записей в едином реестре</span>
+      </div>
+      <div class="metric">
+        <strong id="metricUnique">44 709</strong>
+        <span data-i18n="metric_unique">уникальных субъектов</span>
+      </div>
+      <div class="metric">
+        <strong id="metricSources">9</strong>
+        <span data-i18n="metric_sources">международных источников</span>
+      </div>
+      <div class="metric-date">
+        <span data-i18n="metric_updated">Срез данных</span>
+        <time id="dataUpdated" datetime="2026-12-27">27.12.2026</time>
+      </div>
+    </div>
+  </section>
+
+  <section class="section capabilities" id="capabilities">
+    <div class="container">
+      <div class="section-heading">
+        <h2 data-i18n="capabilities_title">От одного названия до полной картины риска</h2>
+        <p data-i18n="capabilities_lead">Четыре связанных сценария в одном интерфейсе: найти, проверить списком, сравнить юрисдикции и проследить изменения.</p>
+      </div>
+
+      <div class="feature-list">
+        <article class="feature feature-search">
+          <div class="feature-body">
+            <h3 data-i18n="feature_screen_title">Скрининг физических лиц, компаний и судов</h3>
+            <p data-i18n="feature_screen_text">Поиск по названиям и алиасам с уточнением по стране, дате рождения, документу или IMO. В карточке видны совпавшие записи, меры и ссылки на первоисточники.</p>
+            <a class="text-link" href="sanctionswatch.html#/screening" data-i18n="feature_screen_link">Перейти к скринингу →</a>
+          </div>
+          <div class="match-visual" aria-hidden="true">
+            <div class="match-query"><span></span><span></span><span></span></div>
+            <div class="match-row"><i class="source-dot source-us"></i><b>US</b><span></span><em>98%</em></div>
+            <div class="match-row"><i class="source-dot source-eu"></i><b>EU</b><span></span><em>94%</em></div>
+            <div class="match-row"><i class="source-dot source-un"></i><b>UN</b><span></span><em>91%</em></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-body">
+            <h3 data-i18n="feature_analytics_title">Пересечения списков и меры</h3>
+            <p data-i18n="feature_analytics_text">Матрица пар источников, комбинации списков и детализация до конкретных субъектов. Фильтры по типу, стране, мере и периоду помогают отделить значимое от шума.</p>
+            <a class="text-link" href="sanctionswatch.html#/analytics" data-i18n="feature_analytics_link">Открыть аналитику →</a>
+          </div>
+          <div class="matrix-visual" aria-hidden="true">
+            <span></span><span class="lv1"></span><span class="lv2"></span><span class="lv3"></span>
+            <span class="lv1"></span><span class="lv2"></span><span class="lv3"></span><span class="lv4"></span>
+            <span class="lv2"></span><span class="lv3"></span><span class="lv4"></span><span class="lv3"></span>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-body">
+            <h3 data-i18n="feature_batch_title">Пакетная проверка реестра</h3>
+            <p data-i18n="feature_batch_text">Загрузите XLSX или CSV, сопоставьте строки с санкционными записями и выгрузите результат. Файл обрабатывается локально в вашем браузере.</p>
+            <a class="text-link" href="sanctionswatch.html#/batch" data-i18n="feature_batch_link">Проверить реестр →</a>
+          </div>
+          <div class="file-visual" aria-hidden="true">
+            <span class="file-type">XLSX</span>
+            <span class="file-line"></span><span class="file-line short"></span>
+            <span class="file-result">LOCAL / BROWSER</span>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-body">
+            <h3 data-i18n="feature_log_title">Аудит добавлений и исключений</h3>
+            <p data-i18n="feature_log_text">Компактный журнал обновлений показывает, что изменилось по каждому источнику. Поиск, группировка, быстрый просмотр записей и экспорт текущей выборки в CSV.</p>
+            <a class="text-link" href="sanctionswatch.html#/changelog" data-i18n="feature_log_link">Посмотреть изменения →</a>
+          </div>
+          <div class="activity-visual" aria-hidden="true">
+            <span style="--added:72%;--removed:12%"></span>
+            <span style="--added:48%;--removed:24%"></span>
+            <span style="--added:88%;--removed:8%"></span>
+            <span style="--added:58%;--removed:30%"></span>
+            <span style="--added:34%;--removed:16%"></span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="local-section" id="workflow">
+    <div class="container local-layout">
+      <div class="local-copy">
+        <div class="section-tag" data-i18n="local_tag">Локальная обработка</div>
+        <h2 data-i18n="local_title">Ваш реестр не покидает браузер</h2>
+        <p data-i18n="local_text">Пакетная проверка выполняется на вашем устройстве. SanctionsWatch не отправляет загруженный XLSX или CSV на свой сервер — это важно для рабочих списков контрагентов.</p>
+        <a class="button button-primary" href="sanctionswatch.html#/batch">
+          <span data-i18n="local_cta">Загрузить реестр</span><span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="process-list">
+        <div class="process-row">
+          <span data-i18n="process_1_label">Файл</span>
+          <p data-i18n="process_1_text">XLSX или CSV с названиями и доступными идентификаторами.</p>
         </div>
-        <div id="changelog"></div>
-        <div class="log-pager" id="logPager"></div>
-      </section>
-      <aside class="panel log-side">
-        <section class="log-activity-sec">
-          <h2 id="logActivityTitle"></h2>
-          <p class="muted" data-i18n="log_activity_hint"></p>
-          <div id="logActivity"></div>
-          <div class="log-legend"><span><i class="add"></i><span data-i18n="added"></span></span><span><i class="rem"></i><span data-i18n="removed"></span></span></div>
-        </section>
-        <section id="logPreview"></section>
-        <div class="log-note" data-i18n="log_note"></div>
+        <div class="process-row">
+          <span data-i18n="process_2_label">Сопоставление</span>
+          <p data-i18n="process_2_text">Проверка по нормализованному реестру с оценкой совпадения.</p>
+        </div>
+        <div class="process-row">
+          <span data-i18n="process_3_label">Результат</span>
+          <p data-i18n="process_3_text">Просмотр совпадений, ручная сверка и выгрузка для дальнейшей работы.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sources-section" id="sources">
+    <div class="container sources-layout">
+      <div class="sources-copy">
+        <div class="section-tag" data-i18n="sources_tag">Прозрачность данных</div>
+        <h2 data-i18n="sources_title">Девять источников. Единый нормализованный реестр.</h2>
+        <p data-i18n="sources_text">OFAC, UK FCDO и Совет Безопасности ООН загружаются напрямую из официальных источников. Для ЕС, Канады, Швейцарии, Австралии и Японии используется нормализация OpenSanctions; морской список ЕС дополнительно собирается из EUR-Lex.</p>
+        <a class="text-link" href="sanctionswatch.html#/sources" data-i18n="sources_link">Методология и ссылки на источники →</a>
+      </div>
+      <div class="source-register" aria-label="Data sources">
+        <div class="source-item"><b>US</b><span>OFAC SDN + Consolidated</span></div>
+        <div class="source-item"><b>UK</b><span>UK Sanctions List</span></div>
+        <div class="source-item"><b>UN</b><span>UN Security Council</span></div>
+        <div class="source-item"><b>EU</b><span>EU Consolidated FSF</span></div>
+        <div class="source-item"><b>EUMARE</b><span data-i18n="source_eumare">Суда ЕС · ст. 3s</span></div>
+        <div class="source-item"><b>CA</b><span>Global Affairs Canada</span></div>
+        <div class="source-item"><b>CH</b><span>SECO</span></div>
+        <div class="source-item"><b>AU</b><span>DFAT</span></div>
+        <div class="source-item"><b>JP</b><span>MOF Japan</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section method-section" id="method">
+    <div class="container method-layout">
+      <div>
+        <div class="section-tag" data-i18n="method_tag">Ответственная проверка</div>
+        <h2 data-i18n="method_title">Совпадение — начало проверки, а не её вывод</h2>
+        <p class="method-intro" data-i18n="method_text">Сверяйте не только имя или название. Используйте доступные идентификаторы и контекст записи, затем обращайтесь к актуальному первоисточнику.</p>
+      </div>
+      <div class="check-list">
+        <div><strong data-i18n="check_1_title">Идентичность</strong><span data-i18n="check_1_text">Дата рождения, регистрационные данные, адрес, документ.</span></div>
+        <div><strong data-i18n="check_2_title">Объект</strong><span data-i18n="check_2_text">IMO для судна, кошелёк для криптоадреса, алиасы и связи.</span></div>
+        <div><strong data-i18n="check_3_title">Правовое основание</strong><span data-i18n="check_3_text">Программа, мера, дата включения и текст официального списка.</span></div>
+      </div>
+      <aside class="disclaimer">
+        <strong data-i18n="disclaimer_title">Важное ограничение</strong>
+        <p data-i18n="disclaimer_text">SanctionsWatch — инструмент предварительной проверки, а не юридическое заключение. Совпадение имени само по себе не подтверждает тождество лица. Перед решением проверяйте официальный источник и применимые требования.</p>
       </aside>
     </div>
-    <dialog class="log-drawer" id="logDrawer" aria-labelledby="logDrawerTitle">
-      <div class="log-drawer-head">
-        <div><h2 id="logDrawerTitle"></h2><p id="logDrawerSub" class="muted"></p></div>
-        <button type="button" id="logDrawerClose" class="log-drawer-close" aria-label="×">×</button>
-      </div>
-      <div class="log-drawer-filters">
-        <input id="logDrawerSearch" type="search" data-i18n-ph="log_drawer_search" autocomplete="off">
-        <select id="logDrawerSource"></select>
-        <select id="logDrawerAction">
-          <option value="" data-i18n="log_all_actions"></option>
-          <option value="added" data-i18n="log_added_only"></option>
-          <option value="removed" data-i18n="log_removed_only"></option>
-        </select>
-      </div>
-      <div class="log-drawer-meta"><span id="logDrawerCount"></span><button type="button" class="btn" id="logDrawerCsv" data-i18n="log_csv"></button></div>
-      <div id="logDrawerList" class="log-drawer-list"></div>
-      <div id="logDrawerPager" class="log-drawer-pager"></div>
-    </dialog>
   </section>
 
-  <!-- SOURCES -->
-  <section id="view-sources" class="view">
-    <div class="panel">
-      <h2 class="panel-title" data-i18n="src_title"></h2>
-      <div class="tblwrap"><table class="tbl srctbl" id="sourcesTable"></table></div>
-      <p class="muted small" data-i18n="src_note"></p>
+  <section class="closing">
+    <div class="container closing-layout">
+      <h2 data-i18n="closing_title">Начните с одного названия — или проверьте весь реестр.</h2>
+      <a class="button button-dark" href="sanctionswatch.html#/dashboard">
+        <span data-i18n="closing_cta">Открыть SanctionsWatch</span><span aria-hidden="true">→</span>
+      </a>
     </div>
   </section>
 </main>
 
-<footer class="foot">
-  <span class="gbi-sign" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:1.4;color:inherit;opacity:.75;white-space:nowrap">
-    <svg width="12" height="12" viewBox="0 0 65.28 65.28" aria-hidden="true" style="flex-shrink:0;fill:currentColor"><path d="M0 0h10v10H0zM13.82 0h10v10h-10zM27.64 0h10v10h-10zM41.46 0h10v10h-10zM55.28 0h10v10h-10zM0 13.82h10v10H0zM0 27.64h10v10H0zM0 41.46h10v10H0zM0 55.28h10v10H0zM13.82 55.28h10v10h-10zM27.64 55.28h10v10h-10zM41.46 55.28h10v10h-10zM55.28 55.28h10v10h-10zM55.28 41.46h10v10h-10zM55.28 27.64h10v10h-10z"/><path fill="#4F86BF" d="M41.46 27.64h10v10h-10z"/></svg>
-    <span>Developed by <b style="font-weight:600">Gadalov BI</b> · Built with AI</span>
-  </span>
-  <span id="footGen" hidden></span>
-</footer>
-
-<dialog class="confirm-dialog" id="bAgainDialog" aria-labelledby="bAgainTitle" aria-describedby="bAgainWarning">
-  <h2 class="confirm-title" id="bAgainTitle" data-i18n="b_again_title"></h2>
-  <p class="confirm-text" id="bAgainWarning" data-i18n="b_again_warning"></p>
-  <div class="confirm-actions">
-    <button type="button" class="btn btn-primary" id="bAgainCancel" data-i18n="b_again_cancel"></button>
-    <button type="button" class="btn danger-outline" id="bAgainConfirm" data-i18n="b_again_confirm"></button>
+<footer class="site-footer">
+  <div class="container footer-layout">
+    <div>
+      <a class="footer-brand" href="./">Sanctions<strong>Watch</strong></a>
+      <p data-i18n="footer_description">Агрегатор международных санкционных списков</p>
+    </div>
+    <div class="footer-meta">
+      <span class="developer-sign" style="display:inline-flex;align-items:center;gap:8px;line-height:1.4;white-space:nowrap">
+        <svg width="14" height="14" viewBox="0 0 65.28 65.28" aria-hidden="true" style="display:inline-block;flex:none;vertical-align:middle">
+          <path fill="currentColor" d="M0 0h10v10H0zM13.82 0h10v10h-10zM27.64 0h10v10h-10zM41.46 0h10v10h-10zM55.28 0h10v10h-10zM0 13.82h10v10H0zM0 27.64h10v10H0zM0 41.46h10v10H0zM0 55.28h10v10H0zM13.82 55.28h10v10h-10zM27.64 55.28h10v10h-10zM41.46 55.28h10v10h-10zM55.28 55.28h10v10h-10zM55.28 41.46h10v10h-10zM55.28 27.64h10v10h-10z"/>
+          <path fill="#4F86BF" d="M41.46 27.64h10v10h-10z"/>
+        </svg>
+        <span>Developed by <b>Gadalov BI</b> · Built with AI</span>
+      </span>
+      <a href="https://github.com/ygadalov/sanctionswatch" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <span>© <span id="currentYear">2026</span></span>
+    </div>
   </div>
-</dialog>
-
-<div class="info-tip" id="advTip" role="tooltip"></div>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="app.js?v=202612270621"></script>
+</footer>
 </body>
 </html>

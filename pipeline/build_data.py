@@ -903,8 +903,8 @@ def main():
         log(f"Changelog: {json.dumps({s: (c['added_count'], c['removed_count']) for s, c in changes.items()})}")
     snap_path.write_text(json.dumps({k: sorted(v) for k, v in cur.items()}))
 
-    # ---- cache-busting: штампуем версию ассетов в index.html ----
-    idx = ROOT / "index.html"
+    # ---- cache-busting: штампуем версию ассетов в sanctionswatch.html ----
+    idx = ROOT / "sanctionswatch.html"
     if idx.exists():
         html = idx.read_text()
         stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M")
