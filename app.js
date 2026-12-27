@@ -2059,7 +2059,7 @@ function bGuess() {
   const colText = (i) => bData.slice(0, 30).map((r) => r[i] || "");
   const guess = {
     name: find(/наимен|назван|имя|фио|контрагент|компани|организац|судно|корабль|name|company|entity|vessel|counterparty|organisation|organization/),
-    id: find(/имо|инн|огрн|\bimo\b|\binn\b|ogrn|идентификатор|номер|number|паспорт|passport|борт|tail|\breg\b|document|tax\s*id|registration/),
+    id: find(/имо|инн|огрн|\bimo\b|\binn\b|\bid\b|ogrn|идентификатор|номер|number|паспорт|passport|борт|tail|\breg\b|document|tax\s*id|registration/),
     dob: find(/дата\s*рожд|д\.?\s*р\.?|birth|\bdob\b/),
     country: find(/страна|country|гражданств|nationality/),
   };
@@ -2093,6 +2093,8 @@ function bGuessType(guess) { // авто-тип: заголовок → соде
   if (guess.id >= 0) {
     const cells = bData.slice(0, 30).map((r) => (r[guess.id] || "").trim()).filter(Boolean);
     if (cells.length) {
+      const imo = cells.filter((c) => /\bIMO\s*:?\s*\d{7}\b/i.test(c));
+      if (imo.length / cells.length > 0.7) return "vessel";
       const numeric = cells.filter((c) => /^[\d\s-]+$/.test(c));
       if (numeric.length / cells.length > 0.7) {
         const d = numeric.map((c) => c.replace(/\D/g, ""));
